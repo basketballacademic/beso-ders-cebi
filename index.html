@@ -3537,9 +3537,303 @@ t:[["Dünya Sağlık Örgütü 5–17 yaş için günde ortalama en az kaç daki
 ["Hareketsiz yaşam çocuklarda ____ riskini artırır.",["obezite","boy uzaması","kas gelişimi","dayanıklılık","esneklik"],"Düzenli fiziksel aktivite bu riski azaltır.","bd"]]}
 ]});
 
+// GK dersleri için ek sorular (ilk şık doğru; "bd" = şıklı boşluk doldurma)
+const NEWX={};
+NEWX.ait=[
+// 1 Türk Devrimi
+["Aşağıdakilerden hangisi Atatürk İlkeleri'nden biri değildir?",["Liberalizm","Cumhuriyetçilik","Milliyetçilik","Laiklik","Halkçılık"],"Altı ilke: cumhuriyetçilik, milliyetçilik, halkçılık, devletçilik, laiklik, inkılapçılık."],
+["Atatürk İlkeleri'nin dinamik yapısını ve sürekli yenileşmeyi ifade eden ilke hangisidir?",["İnkılapçılık","Devletçilik","Halkçılık","Laiklik","Milliyetçilik"],"İnkılapçılık yapılan inkılapları korumayı ve yeniliği sürdürmeyi amaçlar."],
+["Devlet işleriyle din işlerinin birbirinden ayrılmasını öngören ilke ____'tir.",["laiklik","halkçılık","devletçilik","milliyetçilik","cumhuriyetçilik"],"Laiklik 1937'de Anayasa'ya girmiştir.","bd"],
+["Egemenliğin kayıtsız şartsız millete ait olduğunu ifade eden ilke ____'tır.",["cumhuriyetçilik","devletçilik","inkılapçılık","laiklik","halkçılık"],"Cumhuriyet 29 Ekim 1923'te ilan edilmiştir.","bd"],
+// 2 Batı uygarlığının yükselişi
+["Coğrafi Keşifler sonucunda dünya ticaret yollarında meydana gelen değişiklik Osmanlı Devleti'ni nasıl etkilemiştir?",["Akdeniz ticaretinin önemini yitirmesiyle gelirleri azalmıştır","Osmanlı ekonomisi güçlenmiştir","İpek Yolu'nun önemi artmıştır","Osmanlı sömürgeler edinmiştir","Avrupa'daki toprakları genişlemiştir"],"Ticaret yolları okyanuslara kayınca Akdeniz ve İpek Yolu önemini yitirdi."],
+["Antik Yunan ve Roma eserlerinin incelenmesiyle başlayan sanat ve düşünce hareketine ne ad verilir?",["Rönesans","Reform","Sanayi Devrimi","Merkantilizm","Feodalite"],"Rönesans İtalya'da başlamıştır."],
+["Sanayi Devrimi'nin başlamasında en önemli rolü ____ makinesinin bulunması oynamıştır.",["buhar","dikiş","yazı","hesap","baskı"],"Buhar makinesi fabrikalaşmayı hızlandırdı.","bd"],
+["Fransız İhtilali'nin yaydığı fikirlerden biri de eşitlik, adalet ve ____'tür.",["özgürlük","feodalite","mutlakiyet","sömürgecilik","merkantilizm"],"Bu fikirler çok uluslu imparatorlukları sarstı.","bd"],
+// 3 Osmanlı yenileşme
+["Osmanlı Devleti'nde ilk düzenli ve Batı tarzı ordu hangi padişah döneminde kurulmuştur?",["III. Selim","II. Mahmud","Abdülmecid","Abdülaziz","II. Abdülhamid"],"III. Selim döneminde Nizam-ı Cedit ordusu kuruldu."],
+["Yeniçeri Ocağı'nın kaldırılmasından sonra kurulan ordu hangisidir?",["Asakir-i Mansure-i Muhammediye","Nizam-ı Cedit","Kuvâ-yı Milliye","Hareket Ordusu","Sekban-ı Cedit"],"1826'da II. Mahmud tarafından kurulmuştur."],
+["Lale Devri'nde İbrahim Müteferrika tarafından ilk Türk ____ kurulmuştur.",["matbaası","üniversitesi","bankası","tiyatrosu","gazetesi"],"Matbaa bilginin yayılmasını kolaylaştırdı.","bd"],
+["Yeniçeri Ocağı ____ yılında kaldırılmıştır.",["1826","1808","1839","1876","1856"],"Bu olaya Vaka-i Hayriye denir.","bd"],
+// 4 Tanzimat ve I. Meşrutiyet
+["Tanzimat Fermanı hangi yıl ilan edilmiştir?",["1839","1856","1876","1808","1908"],"Gülhane Hatt-ı Hümayunu olarak da bilinir."],
+["Gayrimüslimlere daha fazla hak tanıyan 1856 tarihli ferman hangisidir?",["Islahat Fermanı","Tanzimat Fermanı","Sened-i İttifak","Kanun-i Esasi","Mecelle"],"Islahat Fermanı Avrupa devletlerinin baskısıyla ilan edilmiştir."],
+["I. Meşrutiyet'i ilan eden padişah ____'tir.",["II. Abdülhamid","II. Mahmud","Abdülmecid","III. Selim","V. Mehmed Reşad"],"1876'da Kanun-i Esasi ilan edilmiştir.","bd"],
+["Tanzimat Fermanı ile kanun üstünlüğü ilkesi kabul edilmiş, padişah ilk kez kendi yetkilerini ____ kabul etmiştir.",["sınırlamayı","artırmayı","devretmeyi","kaldırmayı","miras bırakmayı"],"Tanzimat hukuk devletine geçişte önemli bir adımdır.","bd"],
+// 5 II. Meşrutiyet, Trablusgarp, Balkan
+["II. Meşrutiyet'in ilanında etkili olan cemiyet hangisidir?",["İttihat ve Terakki Cemiyeti","Hürriyet ve İtilaf Fırkası","Teali-i İslam Cemiyeti","Müdafaa-i Hukuk Cemiyeti","Mavri Mira Cemiyeti"],"1908'de İttihat ve Terakki'nin baskısıyla ilan edilmiştir."],
+["Mustafa Kemal'in Trablusgarp Savaşı'nda bulunduğu cephe hangisidir?",["Derne ve Tobruk","Çanakkale","Kafkas","Kanal","Galiçya"],"Mustafa Kemal Tobruk'ta başarı kazanmıştır."],
+["Balkan Savaşları sonucunda Osmanlı Devleti Balkanlardaki topraklarının büyük kısmını kaybetmiş, Ege ____ ise kaybedilmiştir.",["adaları","kıyıları","boğazları","dağları","ovaları"],"Oniki Ada İtalya'ya, diğer adalar Yunanistan'a geçti.","bd"],
+["31 Mart Olayı sonucunda tahttan indirilen padişah ____'tir.",["II. Abdülhamid","V. Mehmed Reşad","VI. Mehmed Vahdettin","Abdülaziz","II. Mahmud"],"Yerine V. Mehmed Reşad geçmiştir.","bd"],
+// 6 I. Dünya Savaşı
+["Osmanlı Devleti I. Dünya Savaşı'na hangi grupta katılmıştır?",["İttifak Devletleri","İtilaf Devletleri","Tarafsız","Balkan Antantı","Sadabat Paktı"],"Almanya, Avusturya-Macaristan ve Bulgaristan ile birlikte."],
+["Sarıkamış Harekâtı hangi cephede yapılmıştır?",["Kafkas Cephesi","Çanakkale Cephesi","Irak Cephesi","Kanal Cephesi","Suriye Cephesi"],"Ağır kış şartlarında büyük kayıplar verilmiştir."],
+["Mustafa Kemal'in “Anafartalar Kahramanı” olarak tanındığı cephe ____ Cephesi'dir.",["Çanakkale","Kafkas","Irak","Hicaz","Filistin"],"Çanakkale Cephesi 1915'te açılmıştır.","bd"],
+["Irak Cephesi'nde İngilizlere karşı kazanılan zafer ____ Kuşatması'dır.",["Kut'ül-Amare","Sarıkamış","Gazze","Medine","Kanal"],"1916'da İngiliz kuvvetleri teslim alınmıştır.","bd"],
+// 7 Ermeni meselesi
+["Osmanlı Devleti'nde Ermenilerin uzun süre “sadık millet” olarak anılmasının nedeni nedir?",["Uzun yıllar devlete bağlı ve sorunsuz yaşamaları","Askerlikten muaf olmaları","Ayrı bir devlet kurmaları","Osmanlı'ya karşı savaşmaları","Avrupa'ya göç etmeleri"],"Ermeniler Osmanlı'da yüzyıllarca idari ve ekonomik hayatta yer almıştır."],
+["1915 olaylarının değerlendirilmesi konusunda aşağıdakilerden hangisi doğrudur?",["Türkiye ile bazı devletler ve tarihçiler arasında farklı değerlendirmeler bulunmaktadır","Konuda tüm tarihçiler tam olarak uzlaşmıştır","Konu hiçbir uluslararası tartışmaya konu olmamıştır","Konu yalnızca Osmanlı arşivlerinde ele alınmıştır","Konu Lozan'da kesin olarak çözülmüştür"],"Türkiye'nin resmî görüşü ile soykırım nitelendirmesini benimseyen devlet ve tarihçilerin görüşleri farklıdır."],
+["Ermeni meselesi ilk kez 1878'de imzalanan Ayastefanos ve ____ antlaşmalarıyla uluslararası boyut kazanmıştır.",["Berlin","Paris","Londra","Lozan","Mondros"],"Bu antlaşmalarda Ermenilerin yaşadığı bölgelerde ıslahat öngörülmüştür.","bd"],
+["1890'da kurulan Ermeni komitelerinden biri de ____ Komitesi'dir.",["Taşnak","Hınçak","Mavri Mira","Etnik-i Eterya","Pontus"],"Hınçak 1887'de, Taşnaksutyun 1890'da kurulmuştur.","bd"],
+// 9 Mondros ve sonrası
+["Mondros Ateşkesi'nin hangi maddesi İtilaf Devletlerine istedikleri yeri işgal etme hakkı vermiştir?",["7. madde","1. madde","24. madde","10. madde","4. madde"],"7. madde güvenliği tehdit eden durumda işgal hakkı tanımıştır."],
+["Aşağıdakilerden hangisi millî varlığa düşman cemiyetlerden biridir?",["Mavri Mira Cemiyeti","Trakya Paşaeli Cemiyeti","İzmir Müdafaa-i Hukuk Cemiyeti","Kilikyalılar Cemiyeti","Redd-i İlhak Cemiyeti"],"Mavri Mira Rum azınlığın Megali İdea'yı hedefleyen cemiyetidir."],
+["Mondros Ateşkes Antlaşması'nı Osmanlı adına imzalayan Bahriye Nazırı ____'dir.",["Rauf Bey (Orbay)","Talat Paşa","Enver Paşa","Damat Ferit Paşa","Kazım Karabekir"],"Antlaşma Limni Adası'ndaki Mondros Limanı'nda imzalanmıştır.","bd"],
+["Doğu Anadolu'yu Ermenilere bırakma girişimine karşı kurulan cemiyet ____ Vilayât-ı Şarkiye Müdafaa-i Hukuk-ı Milliye Cemiyeti'dir.",["Erzurum'da kurulan","İstanbul'da kurulan","İzmir'de kurulan","Edirne'de kurulan","Adana'da kurulan"],"Erzurum Kongresi bu cemiyet tarafından toplanmıştır.","bd"],
+// 10 Kongreler
+["Mustafa Kemal Samsun'a hangi tarihte çıkmıştır?",["19 Mayıs 1919","23 Nisan 1920","22 Haziran 1919","4 Eylül 1919","15 Mayıs 1919"],"Bu tarih Millî Mücadelenin başlangıcı sayılır."],
+["“Manda ve himaye kabul olunamaz.” kararı ilk kez hangi kongrede alınmıştır?",["Erzurum Kongresi","Sivas Kongresi","Balıkesir Kongresi","Alaşehir Kongresi","Amasya Kongresi"],"Sivas Kongresi'nde bu karar tekrar edilmiştir."],
+["Temsil Heyeti'nin bütün yurdu temsil ettiği kabul edilen kongre ____ Kongresi'dir.",["Sivas","Erzurum","Balıkesir","Alaşehir","Pozantı"],"Sivas Kongresi 4–11 Eylül 1919 tarihleri arasında toplanmıştır.","bd"],
+["Temsil Heyeti 27 Aralık 1919'da ____'ya gelmiştir.",["Ankara","Sivas","Erzurum","Samsun","Amasya"],"Ankara daha sonra başkent olmuştur.","bd"],
+// 11 I. TBMM
+["I. TBMM'nin ilk başkanı kimdir?",["Mustafa Kemal Paşa","İsmet Paşa","Fevzi Paşa","Kazım Karabekir","Rauf Bey"],"TBMM 23 Nisan 1920'de açılmıştır."],
+["1921 Anayasası'nın (Teşkilât-ı Esasiye) önemli bir özelliği hangisidir?",["Millî egemenlik ilkesine dayanması","Padişaha geniş yetkiler vermesi","Cumhuriyeti ilan etmesi","Kadınlara seçme hakkı tanıması","Laikliği kabul etmesi"],"Egemenlik kayıtsız şartsız milletindir ifadesi yer almıştır."],
+["TBMM'nin yasama, yürütme ve yargı yetkilerini kendinde toplamasına ____ birliği ilkesi denir.",["güçler","toprak","halk","devlet","ordu"],"Olağanüstü dönemde hızlı karar alınmasını sağlamıştır.","bd"],
+["İstiklal Marşı'nın şairi ____'tur.",["Mehmet Âkif Ersoy","Namık Kemal","Ziya Gökalp","Tevfik Fikret","Yahya Kemal"],"Marş 12 Mart 1921'de kabul edilmiştir.","bd"],
+// 12 Sevr ve cepheler
+["Doğu Cephesi'nde Ermenilerle imzalanan antlaşma hangisidir?",["Gümrü Antlaşması","Ankara Antlaşması","Moskova Antlaşması","Kars Antlaşması","Mudanya Ateşkesi"],"Gümrü TBMM'nin ilk askerî ve siyasi başarısıdır."],
+["Güney Cephesi'nde Fransızlara karşı direnişin öne çıktığı şehirlerden biri hangisidir?",["Antep","Trabzon","Bursa","İzmir","Konya"],"Antep'e direnişi nedeniyle “Gazi” unvanı verilmiştir."],
+["Batı Cephesi'nde düzenli ordunun kazandığı ilk zafer ____ Savaşı'dır.",["I. İnönü","Sakarya","Dumlupınar","II. İnönü","Kütahya-Eskişehir"],"Ocak 1921'de kazanılmıştır.","bd"],
+["Sakarya Meydan Muharebesi'nden sonra Fransızlarla ____ Antlaşması imzalanmıştır.",["Ankara","Moskova","Kars","Gümrü","Londra"],"20 Ekim 1921'de imzalanmıştır.","bd"],
+// 13 Batı Cephesi ve Mudanya
+["Büyük Taarruz hangi tarihte başlamıştır?",["26 Ağustos 1922","30 Ağustos 1922","9 Eylül 1922","11 Ekim 1922","23 Ağustos 1921"],"Taarruz Kocatepe'den yönetilmiştir."],
+["Mudanya Ateşkes Antlaşması'nın önemi nedir?",["Kurtuluş Savaşı'nın askerî safhasını sona erdirmiştir","Cumhuriyeti ilan etmiştir","Halifeliği kaldırmıştır","Musul sorununu çözmüştür","Boğazları Türkiye'ye bırakmıştır"],"11 Ekim 1922'de imzalanmıştır."],
+["Büyük Taarruz ____ Tepe'den yönetilmiştir.",["Koca","Çal","Dumlu","Duatepe","Mangal"],"Mustafa Kemal Kocatepe'de bulunmuştur.","bd"],
+["Kütahya-Eskişehir Savaşları sonrasında Türk ordusu ____ Nehri'nin doğusuna çekilmiştir.",["Sakarya","Kızılırmak","Fırat","Meriç","Dicle"],"Bu çekilme sonrasında Sakarya Savaşı yapılmıştır.","bd"],
+// 14 Lozan
+["Lozan Konferansı'nda Türk heyetine başkanlık eden kimdir?",["İsmet Paşa","Rauf Bey","Mustafa Kemal","Fevzi Paşa","Kazım Karabekir"],"İsmet İnönü konferansa başkanlık etmiştir."],
+["Lozan'da kapitülasyonlarla ilgili hangi karar alınmıştır?",["Tamamen kaldırılmıştır","Aynen devam etmiştir","Yalnızca İngiltere için sürmüştür","Beş yıl ertelenmiştir","TBMM'ye bırakılmıştır"],"Kapitülasyonların kaldırılması ekonomik bağımsızlık açısından önemlidir."],
+["Lozan'da Türkiye ile Yunanistan arasında ____ değişimi kararlaştırılmıştır.",["nüfus","toprak","para","maden","ordu"],"İstanbul Rumları ve Batı Trakya Türkleri hariç tutulmuştur.","bd"],
+["Lozan'da Osmanlı borçları ____ devletler arasında paylaştırılmıştır.",["Osmanlı'dan ayrılan","İtilaf","Balkan","Arap","Avrupa'daki tüm"],"Türkiye'ye düşen pay taksitlere bağlanmıştır.","bd"],
+// 15 Mali kaynaklar
+["Hindistan Müslümanlarının yardımı Kurtuluş Savaşı'nda neyi göstermektedir?",["Millî Mücadelenin İslam dünyasında destek gördüğünü","Savaşın yalnızca içeride finanse edildiğini","İngiltere'nin TBMM'yi desteklediğini","Yardımın sadece silah olduğunu","Savaşın kaybedildiğini"],"Hindistan Müslümanları para yardımı göndermiştir."],
+["Tekâlif-i Milliye Emirleri hangi savaş öncesinde yayımlanmıştır?",["Sakarya Meydan Muharebesi","I. İnönü","Büyük Taarruz","Gümrü","Kütahya-Eskişehir"],"Ağustos 1921'de Başkomutanlık yetkisiyle yayımlanmıştır."],
+["Tekâlif-i Milliye Emirleri'ni Mustafa Kemal ____ yetkisiyle yayımlamıştır.",["Başkomutanlık","Cumhurbaşkanlığı","Sadrazamlık","Valilik","Genelkurmay"],"Başkomutanlık Kanunu 5 Ağustos 1921'de çıkarılmıştır.","bd"],
+["Kurtuluş Savaşı'nda ordunun cephane taşımasında Anadolu ____ büyük fedakârlık göstermiştir.",["kadınları","denizcileri","öğrencileri","bankerleri","elçileri"],"Kağnılarla cephane taşıyan kadınlar Millî Mücadelenin simgesi olmuştur.","bd"]
+];
+
+NEWX.ing=[
+// 1 Simple Present
+["“My brother ____ in a sports club.” boşluğa hangisi gelmelidir?",["works","work","working","is work","to work"],"«He, she, it» öznelerinde fiile -s gelir."],
+["“Where ____ your coach live?” boşluğa hangisi gelmelidir?",["does","do","is","are","did"],"«Your coach» tekil üçüncü şahıstır; soru «does» ile kurulur."],
+["“The match ____ at 8 p.m. every Friday.” (başlar)",["starts","start","starting","is start","started"],"Programlı ve düzenli olaylar geniş zamanla anlatılır.","bd"],
+["“Water ____ at 100 degrees.” (kaynar)",["boils","boil","is boil","boiling","boiled"],"Genel doğrular geniş zamanla ifade edilir.","bd"],
+// 2 Present Continuous
+["“What ____ you doing now?” boşluğa hangisi gelmelidir?",["are","is","do","does","am"],"«You» öznesiyle şimdiki zamanda «are» kullanılır."],
+["Aşağıdaki fiillerden hangisinin -ing hâli doğru yazılmıştır?",["swimming","writeing","runing","siting","makeing"],"«Swim» son harfi ikizlenerek «swimming» olur."],
+["“I ____ for the exam this week.” (çalışıyorum)",["am studying","study","studies","is studying","studying"],"Geçici durumlar şimdiki zamanla anlatılır.","bd"],
+["“They ____ playing basketball right now.”",["are","is","am","do","does"],"«They» öznesiyle «are» kullanılır.","bd"],
+// 3 Karşılaştırma
+["“She ____ tennis every weekend, but this weekend she ____ volleyball.”",["plays / is playing","is playing / plays","play / playing","plays / plays","is play / play"],"Alışkanlık geniş zaman, o anki durum şimdiki zamanla anlatılır."],
+["Dört temel dil becerisi hangileridir?",["Dinleme, konuşma, okuma, yazma","Okuma, çeviri, ezber, yazma","Dilbilgisi, kelime, telaffuz, imla","Dinleme, ezber, sınav, okuma","Konuşma, çeviri, dilbilgisi, sınav"],"Alıcı beceriler dinleme ve okuma, üretici beceriler konuşma ve yazmadır."],
+["“I ____ this song. It's great!” (sevmek, durum fiili)",["love","am loving","loving","loves","am love"],"Durum fiilleri genellikle sürekli zamanda kullanılmaz.","bd"],
+["Dinleme ve okuma ____ becerilerdir.",["alıcı","üretici","yazılı","sözlü","ezber"],"Konuşma ve yazma üretici becerilerdir.","bd"],
+// 4 Kendini tanıtma
+["“Hi, I'm Can.” – Yanıt olarak en uygunu hangisidir?",["Hi Can, I'm Elif.","Yes, I'm.","Goodbye.","I'm twenty.","You're welcome."],"Tanışmada kişi kendi adını söyleyerek karşılık verir."],
+["“What's your name?” sorusuna en uygun yanıt hangisidir?",["My name is Ali.","I'm from Bursa.","I'm fine.","I'm a student.","Nice to meet you."],"Soru adı sorar."],
+["“I ____ twenty years old.”",["am","is","are","have","has"],"İngilizcede yaş «be» fiiliyle söylenir.","bd"],
+["“I'm ____ Istanbul.” (İstanbul'danım)",["from","in","at","on","to"],"Nereli olunduğu «from» ile söylenir.","bd"],
+// 5 Tarif
+["“The gym is ____ than the classroom.” (daha büyük)",["bigger","big","biggest","more big","most big"],"Tek heceli sıfatlarda karşılaştırma -er ile yapılır."],
+["“She is tall and ____.” boşluğa en uygun kelime hangisidir?",["slim","slowly","run","under","behind"],"Kişi tarifinde sıfat kullanılır."],
+["“There ____ a basketball court behind the school.”",["is","are","be","am","were"],"Tekil isimlerle «There is» kullanılır.","bd"],
+["“The ball is ____ the box.” (kutunun içinde)",["in","on","under","behind","next"],"«In» içinde anlamındadır.","bd"],
+// 6 Yol tarifi
+["“Go straight ahead and turn left at the traffic lights.” cümlesine göre ne yapılmalıdır?",["Düz gidip trafik ışıklarından sola dönülmeli","Sağa dönülmeli","Geri dönülmeli","Köprüden geçilmeli","Trafik ışıklarında durulmalı"],"«Turn left» sola dön demektir."],
+["“Excuse me, where is the post office?” sorusuna en uygun yanıt hangisidir?",["It's next to the bank.","I'm a teacher.","Yes, please.","It's sunny.","At seven o'clock."],"Soru yer sormaktadır."],
+["“The stadium is ____ the hospital and the park.” (arasında)",["between","opposite","behind","near","next"],"«Between» iki şeyin arasında demektir.","bd"],
+["“Turn ____ at the corner.” (sağa)",["right","left","straight","back","up"],"«Turn right» sağa dön demektir.","bd"],
+// 7 Kişisel bilgiler
+["“What's your phone number?” sorusuna en uygun yanıt hangisidir?",["It's 0532 123 45 67.","I'm nineteen.","At home.","Fine, thanks.","On Monday."],"Soru telefon numarasını sorar."],
+["“When is your birthday?” sorusuna en uygun yanıt hangisidir?",["It's on the 5th of May.","I'm twenty.","In Ankara.","I'm a student.","Yes, it is."],"Soru doğum gününü sorar."],
+["“____ is your favourite sport?” – “Basketball.”",["What","Who","Where","When","How"],"Şey sormak için «What» kullanılır.","bd"],
+["“____ many brothers do you have?” – “Two.”",["How","What","Who","Where","When"],"Sayı sormak için «How many» kullanılır.","bd"],
+// 9 Lokanta
+["Menüde «Main courses» bölümünde ne bulunur?",["Ana yemekler","Tatlılar","İçecekler","Başlangıçlar","Salatalar"],"«Starters» başlangıç, «Desserts» tatlı demektir."],
+["Garsonun “Anything to drink?” sorusuna en uygun yanıt hangisidir?",["An orange juice, please.","The bill, please.","I'm fine.","Yes, I am.","Twenty lira."],"Soru içecek isteyip istemediğinizi sorar."],
+["“Could I have the ____, please?” (menü)",["menu","bill","table","drink","dessert"],"Menü istemek için kullanılır.","bd"],
+["“I'd like a table ____ two, please.” (iki kişilik)",["for","to","in","at","with"],"Masa ayırtırken «a table for two» denir.","bd"],
+// 10 Ulaşım
+["Havalimanında «Arrivals» tabelası neyi gösterir?",["Gelen yolcular bölümünü","Giden yolcular bölümünü","Bagaj teslimini","Çıkışı","Otoparkı"],"«Departures» giden yolculardır."],
+["“What time does the next bus leave?” sorusuna en uygun yanıt hangisidir?",["At half past nine.","From platform two.","By train.","Ten lira.","Yes, it does."],"Soru saati sorar."],
+["Tek yön bilete İngiliz İngilizcesinde “____ ticket” denir.",["single","return","double","round","open"],"Gidiş-dönüş bilete «return ticket» denir.","bd"],
+["“I go to the university ____ bus.” (otobüsle)",["by","with","on","in","at"],"Ulaşım aracı «by» ile söylenir: «by bus».","bd"],
+// 11 Alışveriş
+["Mağazada «Sale» yazısı neyi gösterir?",["İndirim","Kasa","Giriş","Kapalı","Stok yok"],"«Sale» indirim dönemi demektir."],
+["“Can I pay by card?” cümlesi ne anlama gelir?",["Kartla ödeyebilir miyim?","Nakit ödeyebilir miyim?","Fiyatı nedir?","Bunu deneyebilir miyim?","İndirim var mı?"],"«Pay by card» kartla ödemek demektir."],
+["“How much ____ this T-shirt?”",["is","are","do","does","am"],"Tekil ürün için «How much is» kullanılır.","bd"],
+["Kıyafet etiketinde “L” harfi ____ beden anlamına gelir.",["büyük","küçük","orta","çocuk","standart"],"«L» «large» kısaltmasıdır.","bd"],
+// 12 Kısa mesaj
+["“Can you send me the notes, please?” cümlesi hangi amaçla yazılmıştır?",["Kibar bir rica","Bir şikâyet","Bir özür","Bir davet","Bir teşekkür"],"«Can you…, please?» kibar rica kalıbıdır."],
+["Arkadaşına yazılan kısa bir mesajda aşağıdakilerden hangisi uygundur?",["See you tomorrow!","Yours faithfully,","Dear Sir or Madam,","I am writing to complain","To whom it may concern"],"Diğerleri resmî yazışma kalıplarıdır."],
+["“Thank you ____ your help.”",["for","to","with","at","of"],"Teşekkür «thank you for» ile yapılır.","bd"],
+["“I'm sorry, I ____ come to the meeting.” (gelemiyorum)",["can't","don't","isn't","won't be","not"],"Yapamamak «can't» ile ifade edilir.","bd"],
+// 13 Poster
+["“Free entry” ifadesi bir posterde ne anlama gelir?",["Giriş ücretsizdir","Giriş yasaktır","Giriş biletlidir","Kayıt gereklidir","Etkinlik iptal edildi"],"«Free» ücretsiz demektir."],
+["“9 a.m.” hangi saati gösterir?",["Sabah 9","Akşam 9","Öğlen 12","Gece 12","Öğleden sonra 3"],"«a.m.» öğleden önce demektir."],
+["“Everyone is ____!” (herkes davetli)",["welcome","welcomes","welcoming","welcomer","well"],"Posterlerde sıkça kullanılan bir kalıptır.","bd"],
+["Bir posterde etkinliğin yeri “____:” başlığıyla verilir.",["Where","When","Who","Why","How much"],"«When» zamanı, «Where» yeri gösterir.","bd"],
+// 14 Form doldurma
+["Formdaki «Nationality» alanına ne yazılır?",["Uyruk (ör. Turkish)","Meslek","İmza","Adres","Doğum tarihi"],"«Nationality» uyruk demektir."],
+["Formdaki «Signature» alanında ne yapılır?",["İmza atılır","Ad yazılır","Telefon yazılır","Fotoğraf yapıştırılır","Tarih yazılır"],"«Signature» imza demektir."],
+["Formda medeni durum “Marital ____” olarak geçer.",["status","name","date","place","number"],"«Marital status»: «single» veya «married».","bd"],
+["Formda adres alanı “____” olarak geçer.",["Address","Surname","Gender","Occupation","Signature"],"«Address» adres demektir.","bd"],
+// 15 Dinleme
+["Dinleme sırasında bilinmeyen bir kelime duyduğunda ne yapmak en etkili stratejidir?",["Bağlamdan anlamı tahmin edip dinlemeye devam etmek","Dinlemeyi hemen bırakmak","Kelimeyi sözlükte bulana kadar beklemek","Tüm metni ezberlemeye çalışmak","Sadece o kelimeye odaklanmak"],"Bağlamdan tahmin, akıcı dinlemenin anahtarıdır."],
+["“He is wearing a blue tracksuit.” cümlesi neyi tarif eder?",["Mavi eşofman giydiğini","Mavi gözlü olduğunu","Uzun boylu olduğunu","Koştuğunu","Mavi ayakkabı aldığını"],"«Tracksuit» eşofman demektir."],
+["“The bank is ____ the left.” (solda)",["on","in","at","under","between"],"«On the left» solda demektir.","bd"],
+["Dinlemeden önce soruları okumak, neye ____ gerektiğini anlamayı sağlar.",["odaklanmak","uyumak","beklemek","konuşmak","çevirmek"],"Ön hazırlık dinleme başarısını artırır.","bd"]
+];
+
+NEWX.trk=[
+// 1 Dil
+["Aşağıdakilerden hangisi dilin özelliklerinden biri değildir?",["Değişmez ve donmuş bir yapıdır","Toplumsal bir kurumdur","Kurallı bir sistemdir","Kültürü taşır","Sürekli gelişir"],"Dil canlıdır ve zamanla değişir."],
+["Çuvaşça ve Yakutça Türkçenin hangi kollarına örnektir?",["Lehçe","Ağız","Şive","Argo","Jargon"],"Bu kollar ana dilden çok erken ayrılmıştır."],
+["Ölçünlü dil ____ dil olarak da adlandırılır.",["standart","yerel","argo","konuşma","gizli"],"Eğitim, basın ve resmî yazışmalarda kullanılır.","bd"],
+["Belli bir meslek grubunun kullandığı özel söz varlığına ____ denir.",["jargon","ağız","lehçe","şive","argo"],"Örnek: tıp ya da spor jargonu.","bd"],
+// 2 Tarihsel gelişim
+["Tonyukuk Yazıtı hangi dönemin eseridir?",["Göktürk","Karahanlı","Osmanlı","Selçuklu","Cumhuriyet"],"Orhun Yazıtları'ndan biridir."],
+["Yeni Türk alfabesi hangi tarihte kabul edilmiştir?",["1 Kasım 1928","29 Ekim 1923","12 Temmuz 1932","26 Eylül 1932","3 Mart 1924"],"Latin harflerine dayalı alfabe kabul edilmiştir."],
+["Dil Bayramı her yıl ____ tarihinde kutlanır.",["26 Eylül","23 Nisan","19 Mayıs","1 Kasım","12 Temmuz"],"İlk Türk Dil Kurultayı'nın toplandığı gündür.","bd"],
+["13. yüzyıldan itibaren Anadolu'da gelişen yazı diline Eski ____ Türkçesi denir.",["Anadolu","Uygur","Karahanlı","Çağatay","Göktürk"],"Daha sonra Osmanlı Türkçesine dönüşmüştür.","bd"],
+// 3 Ses özellikleri
+["“Sınıfta” kelimesinde hangi ses olayı vardır?",["Ünsüz benzeşmesi","Ünsüz yumuşaması","Ünlü düşmesi","Ünlü daralması","Kaynaştırma"],"Sert ünsüzden sonra -da eki -ta olmuştur."],
+["Aşağıdaki kelimelerden hangisi büyük ünlü uyumuna uyar?",["okullar","kitap","kalem","saat","elma"],"Okullar kelimesinde tüm ünlüler kalındır."],
+["“Ağaç → ağacı” örneğinde ünsüz ____ vardır.",["yumuşaması","benzeşmesi","düşmesi","türemesi","sertleşmesi"],"ç ünsüzü ünlüyle başlayan ek alınca c olmuştur.","bd"],
+["“Burun → burnu” örneğinde ____ düşmesi vardır.",["ünlü","ünsüz","hece","ek","kök"],"İkinci hecedeki dar ünlü düşmüştür.","bd"],
+// 4 Yazım I
+["Aşağıdakilerin hangisinde büyük harf kullanımı yanlıştır?",["Her yıl Ekimde tatile gideriz.","Marmara Üniversitesi'ne gittim.","Ali, Türkçe dersini sever.","29 Ekim 1923'te Cumhuriyet ilan edildi.","Nutuk'u okudum."],"Belirli tarih bildirmeyen ay adları küçük harfle yazılır: ekimde."],
+["Aşağıdakilerin hangisinde sıra sayısının yazımı doğrudur?",["3. sınıf","3.üncü sınıf","3'ncü sınıf","3.ncü sınıf","üçüncü. sınıf"],"Rakamla yazılan sıra sayısından sonra nokta konur."],
+["“TBMM____ kararı” ifadesinde boşluğa gelmesi gereken ek hangisidir?",["'nin","'nın","nin","'nun","in"],"TBMM “te be me me” okunduğu için ek ince ünlülü olur.","bd"],
+["Kişi adlarına gelen çekim ekleri ____ işaretiyle ayrılır.",["kesme","tırnak","noktalı virgül","iki nokta","kısa çizgi"],"Örnek: Ali'nin, Ayşe'ye.","bd"],
+// 5 Yazım II
+["Aşağıdaki cümlelerin hangisinde “ki” yanlış yazılmıştır?",["Duydumki yarın maç varmış.","Evdeki kitapları getir.","Benimki daha hızlı.","Sanki çok yorgun.","Belki gelirim."],"Bağlaç olan “ki” ayrı yazılır: Duydum ki."],
+["Aşağıdaki birleşik fiillerden hangisi bitişik yazılır?",["hissetmek","yardım etmek","kabul etmek","teşekkür etmek","dans etmek"],"Ses türemesi olduğu için bitişik yazılır: his + etmek → hissetmek."],
+["“Sen de gel.” cümlesindeki bağlaç olan “de” her zaman ____ yazılır.",["ayrı","bitişik","kesmeyle","tireyle","büyük harfle"],"Bağlaç olan “de” her zaman ayrı yazılır.","bd"],
+["“Kaybetmek” kelimesi ses ____ olduğu için bitişik yazılır.",["düşmesi","benzeşmesi","yumuşaması","daralması","uyumu"],"Kayıp + etmek → kaybetmek (ünlü düşmesi).","bd"],
+// 6 Noktalama
+["Aşağıdaki cümlelerin hangisinde virgül yanlış kullanılmıştır?",["Ben, de geleceğim.","Sevgili öğrenciler, derse başlıyoruz.","Koşu, yüzme ve bisiklet triatlonu oluşturur.","Evet, haklısın.","Ali, buraya gel."],"Bağlaçtan önce virgül konmaz."],
+["Soru bildiren cümlelerin sonuna hangi işaret konur?",["Soru işareti","Ünlem","Nokta","Üç nokta","Noktalı virgül"],"Örnek: Antrenmana gelecek misin?"],
+["Sevinç, korku ve şaşkınlık bildiren cümlelerin sonuna ____ konur.",["ünlem","nokta","virgül","noktalı virgül","iki nokta"],"Örnek: Ne güzel bir gol!","bd"],
+["Satır sonuna sığmayan kelimeyi bölmek için ____ kullanılır.",["kısa çizgi","uzun çizgi","eğik çizgi","kesme işareti","nokta"],"Kelime hece hâlinde bölünür.","bd"],
+// 7 Yazılı ve sözlü anlatım
+["Aşağıdakilerden hangisi iyi bir anlatımın özelliklerinden biri değildir?",["Belirsizlik","Açıklık","Duruluk","Akıcılık","Tutarlılık"],"İyi anlatım açık ve anlaşılırdır."],
+["Beden dilinin en etkili kullanıldığı anlatım türü hangisidir?",["Sözlü anlatım","Yazılı anlatım","E-posta","Rapor","Dilekçe"],"Sözlü anlatımda jest, mimik ve göz teması kullanılır."],
+["Anlatımda kelimelerin akıcı biçimde birbirini izlemesine ____ denir.",["akıcılık","duruluk","yoğunluk","özgünlük","kesinlik"],"Akıcı metin kolay okunur.","bd"],
+["Konuyu yazıya uygun genişliğe indirmeye konuyu ____ denir.",["sınırlama","genişletme","özetleme","eleştirme","çevirme"],"Sınırlama yazının odaklı olmasını sağlar.","bd"],
+// 9 Paragraf
+["Ana düşünceyi destekleyen ayrıntılara ne ad verilir?",["Yardımcı düşünce","Konu","Başlık","Sonuç","Giriş"],"Yardımcı düşünceler ana düşünceyi açıklar."],
+["Paragrafta cümlelerin bağlayıcı ifadelerle birbirine bağlanmasına ne ad verilir?",["Bağlaşıklık","Birlik","Özgünlük","Duruluk","Yalınlık"],"Bağlaşıklık dil bilgisel bağlantılarla sağlanır."],
+["Paragrafın genellikle ilk cümlesi olan ve konuyu tanıtan cümleye ____ cümlesi denir.",["konu","sonuç","ara","yardımcı","özet"],"Konu cümlesi paragrafın yönünü belirler.","bd"],
+["Yazıyı özetleyerek bağlayan paragraf ____ paragrafıdır.",["sonuç","giriş","gelişme","ara","başlık"],"Sonuç paragrafında yeni düşünceye geçilmez.","bd"],
+// 10 Anlatım biçimleri I
+["“Stadyum rengârenk bayraklarla doluydu; davul sesleri göğe yükseliyordu.” cümlesinde hangi anlatım biçimi baskındır?",["Betimleyici","Açıklayıcı","Tartışmacı","Öğretici","Bilimsel"],"Duyulara seslenen bir anlatım vardır."],
+["Bir kullanım kılavuzu genellikle hangi anlatım biçimiyle yazılır?",["Açıklayıcı","Betimleyici","Öykülemeci","Tartışmacı","Lirik"],"Amaç okura bilgi vermektir."],
+["Karşıt görüşü çürütmeye çalışan anlatım biçimi ____ anlatımdır.",["tartışmacı","betimleyici","öykülemeci","açıklayıcı","destansı"],"Tartışmacı anlatım okuru ikna etmeyi amaçlar.","bd"],
+["Öykülemeci anlatımın temel öğeleri olay, kişi, yer ve ____'dır.",["zaman","başlık","sonuç","kaynak","ünlem"],"Olaylar zaman sırasıyla anlatılır.","bd"],
+// 11 Anlatım biçimleri II
+["“Spor, kuralları belirlenmiş, rekabete dayalı bedensel etkinliklerdir.” cümlesinde hangi düşünceyi geliştirme yolu kullanılmıştır?",["Tanımlama","Örneklendirme","Tanık gösterme","Karşılaştırma","Sayısal veri"],"Kavramın ne olduğu açıklanmıştır."],
+["“Araştırmaya göre çocukların yüzde 80'i yeterince hareket etmiyor.” cümlesinde hangi yol kullanılmıştır?",["Sayısal verilerden yararlanma","Betimleme","Öyküleme","Benzetme","Tanımlama"],"Sayısal veriler düşünceyi güçlendirir."],
+["“Sporcu bir aslan gibi savaştı.” cümlesinde ____ yapılmıştır.",["benzetme","tanımlama","tanık gösterme","karşılaştırma","sayısal veri"],"“Gibi” edatıyla benzetme yapılmıştır.","bd"],
+["Bir uzmanın görüşüne başvurarak düşünceyi güçlendirmeye ____ gösterme denir.",["tanık","örnek","sayı","fikir","neden"],"Tanık gösterme düşünceye güvenilirlik kazandırır.","bd"],
+// 12 Metin yapısı
+["Bir metnin giriş bölümünde aşağıdakilerden hangisi yapılır?",["Konu tanıtılır ve okurun dikkati çekilir","Tüm kanıtlar ayrıntılı olarak sunulur","Yazı özetlenir","Kaynakça verilir","Yeni bir konu açılır"],"Giriş kısa ve dikkat çekici olmalıdır."],
+["Gelişme bölümünde her paragraf genellikle neyi işler?",["Bir alt düşünceyi","Bütün konuyu","Yalnızca sonucu","Yalnızca başlığı","Kaynakları"],"Her paragraf bir alt düşünceye odaklanır."],
+["Yazıya çarpıcı bir soruyla başlamak okurun ____ çekmek içindir.",["dikkatini","kaynağını","sonucunu","başlığını","imzasını"],"Giriş bölümünün görevlerinden biridir.","bd"],
+["Metnin en uzun bölümü ____ bölümüdür.",["gelişme","giriş","sonuç","özet","başlık"],"Ana düşünce bu bölümde ayrıntılı işlenir.","bd"],
+// 13 Metinsellik
+["Bir metnin okura yeni bilgi sunmasına ne ad verilir?",["Bilgisellik","Durumsallık","Bağlaşıklık","Tutarlılık","Amaçlılık"],"Bilinen bilgileri tekrarlayan metin bilgisellik bakımından zayıftır."],
+["Bir parodinin anlaşılması için asıl metnin bilinmesi gerekir. Bu durum hangi ölçütle ilgilidir?",["Metinlerarasılık","Bilgisellik","Bağlaşıklık","Durumsallık","Kabul edilebilirlik"],"Metinlerarasılık metinler arası ilişkiyi ifade eder."],
+["Metni üretenin bir amacı olmasına ____ denir.",["amaçlılık","bilgisellik","durumsallık","tutarlılık","metinlerarasılık"],"Her metin bir iletişim amacına hizmet eder.","bd"],
+["Okurun metni anlamlı ve yararlı bulmasına kabul ____ denir.",["edilebilirlik","edilmezlik","etme","edenlik","gücü"],"Metinsellik ölçütlerinden biridir.","bd"],
+// 14 Anlatım bozuklukları
+["“Yaklaşık on beş kişi kadar geldi.” cümlesindeki bozukluğun nedeni nedir?",["Aynı anlamdaki sözcüklerin birlikte kullanılması","Özne eksikliği","Çatı uyuşmazlığı","Tamlama yanlışı","Ek eylem eksikliği"],"“Yaklaşık” ve “kadar” aynı anlamı verir."],
+["Aşağıdaki cümlelerin hangisinde anlatım bozukluğu yoktur?",["Antrenmandan sonra eve döndüm.","Geri dönüp tekrar geldi.","Kesinlikle belki gelirim.","Yaklaşık on kişi kadar vardı.","Hiç kimse herkesi tanıyordu."],"Diğerlerinde gereksiz sözcük ya da çelişki vardır."],
+["“Biz ve onlar maça gidecekler.” cümlesinde özne-____ uyumsuzluğu vardır.",["yüklem","nesne","tümleç","sıfat","zarf"],"Doğrusu: Biz ve onlar maça gideceğiz.","bd"],
+["Cümlede çelişen ifadelerin bir arada kullanılması ____ bir anlatım bozukluğudur.",["anlamsal","yapısal","sesel","yazımsal","biçimsel"],"Örnek: Kesinlikle belki gelirim.","bd"],
+// 15 Bilimsel yazım
+["Dolaylı alıntı için hangisi doğrudur?",["Düşünce kendi cümlelerimizle aktarılır ve kaynak gösterilir","Tırnak içinde aynen aktarılır","Kaynak göstermeye gerek yoktur","Yalnızca sayfa numarası yazılır","Kişisel görüş olarak sunulur"],"Dolaylı alıntıda da kaynak gösterilmelidir."],
+["APA stilinde metin içi kaynak gösterimi hangisidir?",["(Yılmaz, 2024)","[Yılmaz-2024]","Yılmaz: 2024","{2024 Yılmaz}","<Yılmaz>"],"APA'da yazar soyadı ve yıl parantez içinde verilir."],
+["Yazıda yararlanılan kaynakların sonda listelenmesine ____ denir.",["kaynakça","özet","dizin","önsöz","ek"],"Kaynakça belirli bir düzene göre yazılır.","bd"],
+["Bilimsel yazının dili kişisel yargılar yerine ____ dayanır.",["kanıtlara","duygulara","söylentilere","tahminlere","sloganlara"],"Bilimsel dil nesneldir.","bd"]
+];
+
+NEWX.bil=[
+// 1 BT ve bilgi-işlemsel düşünme
+["Farklı problemlerdeki benzerlikleri fark etmeye ne ad verilir?",["Örüntü tanıma","Ayrıştırma","Soyutlama","Hata ayıklama","Derleme"],"Örüntü tanıma önceki çözümlerden yararlanmayı sağlar."],
+["Aşağıdakilerden hangisi bir bilgi örneğidir?",["Sınıfın mekik ortalaması geçen aya göre 5 arttı.","32","12,4","Ali","Kırmızı"],"Bilgi, işlenip anlam kazanmış veridir."],
+["Bir problemi çözmek için adım adım yol yazmaya ____ tasarımı denir.",["algoritma","grafik","donanım","ağ","web"],"Algoritma bilgi-işlemsel düşünmenin bileşenlerindendir.","bd"],
+["İşlenmemiş ham olgulara ____ denir.",["veri","bilgi","yazılım","algoritma","program"],"Veri işlendiğinde bilgiye dönüşür.","bd"],
+// 2 Problem çözme
+["Problem çözme sürecinin son adımı hangisidir?",["Sonucu değerlendirme","Problemi tanımlama","Çözüm yolları üretme","Plan yapma","Veri toplama"],"Değerlendirme sonrası gerekirse başa dönülür."],
+["Olası tüm çözümleri tek tek deneyerek doğru çözümü bulma stratejisi hangisidir?",["Deneme-yanılma","Geriye doğru çalışma","Soyutlama","Tanımlama","Benzetim"],"Küçük problemlerde etkili bir stratejidir."],
+["Problemi çözmek için elimizde bulunan verilere ____ denir.",["girdi","çıktı","kısıt","döngü","sonuç"],"Çıktı istenen sonuçtur.","bd"],
+["Problemin çözümüyle ulaşılmak istenen sonuca ____ denir.",["çıktı","girdi","kısıt","değişken","veri"],"Girdiler işlenerek çıktıya ulaşılır.","bd"],
+// 3 Algoritma ve akış şeması
+["Akış şemasında işlem adımı hangi şekille gösterilir?",["Dikdörtgen","Elips","Eşkenar dörtgen","Paralelkenar","Daire"],"Dikdörtgen hesaplama ve işlemleri gösterir."],
+["“Eğer nabız 180'den büyükse dinlen, değilse devam et.” ifadesi hangi algoritma yapısına örnektir?",["Karar yapısı","Döngü","Sıralı yapı","Girdi","Çıktı"],"Koşula göre farklı yol izlenir."],
+["Akış şemasında girdi ve çıktı adımları ____ ile gösterilir.",["paralelkenar","elips","dikdörtgen","eşkenar dörtgen","yıldız"],"Örnek: Notu gir, sonucu yaz.","bd"],
+["Adımların art arda, belirli bir sırayla yürütüldüğü yapıya ____ yapı denir.",["sıralı","karar","döngü","rastgele","paralel"],"En temel algoritma yapısıdır.","bd"],
+// 4 Donanım
+["Aşağıdakilerden hangisi hem girdi hem çıktı birimi olarak kullanılabilir?",["Dokunmatik ekran","Klavye","Hoparlör","Yazıcı","Fare"],"Dokunmatik ekran hem görüntü verir hem dokunuşu algılar."],
+["1 kilobayt kaç bayttır?",["1024","1000","100","512","2048"],"Bilgisayar birimleri ikili sistemde biner katla büyür."],
+["Verileri kalıcı olarak saklayan, HDD'ye göre çok daha hızlı depolama birimi ____'dir.",["SSD","RAM","CPU","ROM","GPU"],"SSD'de hareketli parça yoktur.","bd"],
+["Bilgisayarın en küçük bilgi birimi ____'tir.",["bit","bayt","kilobayt","megabayt","piksel"],"Bit 0 ya da 1 değerini alır.","bd"],
+// 5 Yazılım
+["Aşağıdakilerden hangisi bir uygulama yazılımıdır?",["Sunu programı","İşletim sistemi","Yazıcı sürücüsü","BIOS","Disk birleştirici"],"Uygulama yazılımları kullanıcının belirli işlerini yapar."],
+["Belirli bir süre ücretsiz kullanılıp sonra lisans ücreti istenen yazılımlara ne ad verilir?",["Deneme sürümü (shareware)","Açık kaynak","Ücretsiz yazılım (freeware)","Sistem yazılımı","Sürücü"],"Deneme süresi bitince satın alınması gerekir."],
+["Donanımın işletim sistemiyle iletişim kurmasını sağlayan yazılıma ____ denir.",["sürücü","virüs","tarayıcı","sunucu","oyun"],"Örnek: yazıcı sürücüsü.","bd"],
+["İnsanın yazdığı komutlar bilgisayarın anlayacağı ____ diline çevrilir.",["makine","ana","yabancı","işaret","konuşma"],"Makine dili 0 ve 1'lerden oluşur.","bd"],
+// 6 İşletim sistemleri
+["Aşağıdakilerden hangisi işletim sisteminin görevlerinden biri değildir?",["Belge yazmak","Bellek yönetimi","Dosya yönetimi","Aygıt yönetimi","Süreç yönetimi"],"Belge yazmak bir uygulama yazılımının işidir."],
+["Bilgisayar açıldığında donanımı ilk denetleyen yazılım hangisidir?",["BIOS/UEFI","Kelime işlemci","Tarayıcı","Antivirüs","Hesap tablosu"],"Ardından işletim sistemi yüklenir."],
+["Yazılı komutlarla kullanılan arayüze ____ satırı arayüzü denir.",["komut","grafik","dokunmatik","sesli","menü"],"Grafik arayüzde ise pencere ve simgeler kullanılır.","bd"],
+["İşletim sistemi; işlemci, bellek ve depolama gibi ____ yönetir.",["kaynakları","dosya adlarını","web sitelerini","e-postaları","şifreleri"],"Kaynakları programlar arasında paylaştırır.","bd"],
+// 7 Güncel işletim sistemleri ve dosya yönetimi
+["Aşağıdakilerden hangisi mobil işletim sistemidir?",["Android","Windows 11","Ubuntu","Pardus","macOS"],"iOS ve Android başlıca mobil işletim sistemleridir."],
+["Bir ödev dosyası için en uygun ad hangisidir?",["2026_Guz_BilisimTek_Odev2","yeni dosya","asdf","son_son_son","belge1"],"Anlamlı ad dosyayı bulmayı kolaylaştırır."],
+["Her yerde aynı görünen ve genellikle ödev tesliminde istenen dosya biçimi ____'dir.",["PDF","MP3","EXE","ZIP","JPG"],"PDF biçimi düzeni korur.","bd"],
+["Dosyaları internet üzerindeki sunucularda saklamaya ____ depolama denir.",["bulut","yerel","geçici","manyetik","optik"],"Örnek: Google Drive, OneDrive.","bd"],
+// 9 Ofis yazılımları
+["Hesap tablosunda B2'den B10'a kadar olan hücrelerin toplamını veren formül hangisidir?",["=TOPLA(B2:B10)","=ORTALAMA(B2:B10)","=TOPLA(B2;B10)","TOPLA=B2:B10","=B2+B10"],"İki nokta hücre aralığını gösterir."],
+["İyi bir sunu için aşağıdakilerden hangisi önerilmez?",["Slaytlara uzun paragraflar yazmak","Okunur yazı boyutu kullanmak","Tutarlı tasarım kullanmak","Anlamlı görseller eklemek","Slayt başına az metin yazmak"],"Slaytlar konuşmacıyı desteklemelidir."],
+["Hesap tablosunda bir aralıktaki en büyük değeri bulan fonksiyon ____'tir.",["MAK","MİN","SAY","TOPLA","EĞER"],"Örnek: =MAK(C2:C31)","bd"],
+["Kelime işlemcide sayfanın alt kısmında her sayfada tekrarlanan alana alt ____ denir.",["bilgi","çizgi","kenar","tablo","dipnot"],"Sayfa numaraları genellikle alt bilgiye eklenir.","bd"],
+// 10 Masaüstü yayıncılık ve veri tabanı
+["Veri tabanı tablosunda her sütun neyi ifade eder?",["Alan","Kayıt","Sorgu","Rapor","Form"],"Örnek: ad, sınıf, branş."],
+["Bir afişte önemli bilgiyi öne çıkarmak için hangi tasarım ilkesi kullanılır?",["Karşıtlık","Yakınlık","Tekrar","Hizalama","Beyaz alan"],"Karşıtlık renk, boyut veya kalınlık farkıyla vurgu sağlar."],
+["Veri tabanından belirli ölçütlere uyan kayıtları getirmeye ____ denir.",["sorgu","rapor","form","alan","tablo"],"Örnek: Basketbol branşındaki öğrencileri listele.","bd"],
+["Tasarımda öğeler arasında bırakılan boşluklara ____ alan denir.",["beyaz","kör","ölü","renkli","yasak"],"Beyaz alan tasarımı ferahlatır.","bd"],
+// 11 Web ve eğitimde internet
+["Web sayfalarına etkileşim kazandırmak için hangi dil kullanılır?",["JavaScript","HTML","CSS","SQL","XML"],"HTML iskelet, CSS görünüm, JavaScript etkileşimdir."],
+["Aşağıdakilerden hangisi bir öğrenme yönetim sistemidir?",["Moodle","Excel","Windows","Chrome","Paint"],"Moodle ve Google Classroom öğrenme yönetim sistemleridir."],
+["Web sayfalarını görüntülemek için kullanılan programa ____ denir.",["tarayıcı","sürücü","derleyici","işletim sistemi","antivirüs"],"Örnek: Chrome, Firefox, Safari.","bd"],
+["Bir kaynağın güvenilirliğini değerlendirirken yazar, tarih, kurum ve ____ kontrol edilmelidir.",["kanıt","renk","yazı tipi","reklam sayısı","sayfa uzunluğu"],"İddiaların kanıtla desteklenmesi önemlidir.","bd"],
+// 12 İletişim ve iş birliği
+["Hocaya yazılan bir e-postada aşağıdakilerden hangisi uygun değildir?",["Konu satırını boş bırakmak","Hitapla başlamak","Kısa ve net yazmak","Ad soyad ve numara yazmak","Eki anlamlı adlandırmak"],"Konu satırı e-postanın amacını gösterir."],
+["Bulut tabanlı belgelerde kimin neyi değiştirdiğini gösteren özellik hangisidir?",["Sürüm geçmişi","Yazım denetimi","Sayfa yapısı","Kopyala-yapıştır","Yazı tipi"],"Sürüm geçmişi eski hâllere dönmeyi de sağlar."],
+["Görüntülü toplantı yapmak için kullanılan araçlara örnek olarak Zoom ve ____ verilebilir.",["Google Meet","Excel","Paint","Pardus","Notepad"],"Uzaktan eğitimde yaygın olarak kullanılır.","bd"],
+["Velilerle iletişimde okulun ____ kanalları tercih edilmelidir.",["resmî","kişisel","gizli","anonim","rastgele"],"Kişisel verilerin gizliliği korunmalıdır.","bd"],
+// 13 Güvenli internet
+["İki adımlı doğrulamanın amacı nedir?",["Parola dışında ikinci bir kimlik doğrulaması ekleyerek güvenliği artırmak","İnterneti hızlandırmak","Dosyaları sıkıştırmak","Reklamları engellemek","Pil tasarrufu sağlamak"],"Parola ele geçirilse bile hesaba girişi zorlaştırır."],
+["Kendini yararlı bir program gibi gösterip sisteme zarar veren yazılım hangisidir?",["Truva atı","Sürücü","Tarayıcı","Güncelleme","Yedek"],"Truva atı kullanıcıyı kandırarak yüklenir."],
+["Dijital ortamda bir kişiyi tekrar tekrar rahatsız etme, aşağılama ya da tehdit etmeye siber ____ denir.",["zorbalık","güvenlik","alışveriş","iletişim","etik"],"Delil saklanmalı ve yetkililere bildirilmelidir.","bd"],
+["Kullanıcıdan habersiz bilgi toplayan kötü amaçlı yazılıma ____ yazılım denir.",["casus","fidye","açık kaynak","sistem","uygulama"],"Casus yazılımlar kişisel verileri çalar.","bd"],
+// 14 Bilişim etiği ve telif
+["Creative Commons lisansında “BY” ne anlama gelir?",["Atıf yapılmalıdır","Ticari kullanılamaz","Değiştirilemez","Aynı lisansla paylaşılmalıdır","Kamu malıdır"],"Eser sahibinin adı belirtilmelidir."],
+["Aşağıdakilerden hangisi bilişim etiğine uygun bir davranıştır?",["Kullandığı görselin kaynağını ve lisansını belirtmek","Başkasının hesabına izinsiz girmek","Lisanssız yazılım kullanmak","Başkasının ödevini kendi adına teslim etmek","İzinsiz fotoğraf paylaşmak"],"Fikrî mülkiyete saygı bilişim etiğinin temelidir."],
+["Creative Commons lisansında “ND” eserin ____ anlamına gelir.",["değiştirilemeyeceği","ticari kullanılamayacağı","atıf gerektirmediği","kamu malı olduğu","satılabileceği"],"No Derivatives: türev eser üretilemez.","bd"],
+["Eser sahibinin eseri üzerindeki haklarına ____ hakkı denir.",["telif","kullanım","seçme","oy","miras"],"Telif hakları 5846 sayılı kanunla korunur.","bd"],
+// 15 Çocuklar ve gençler
+["Aşırı ekran kullanımının uyku üzerindeki olumsuz etkisini azaltmak için ne önerilir?",["Yatmadan önce ekran süresini sınırlamak","Gece daha parlak ekran kullanmak","Telefonu yastık altında tutmak","Uyumadan önce oyun oynamak","Ekranı yakından izlemek"],"Ekran ışığı ve uyarılma uykuyu bozabilir."],
+["Aşağıdakilerden hangisi teknolojinin hareketi destekleyen kullanımına örnektir?",["Adımsayar ile günlük adım hedefi koymak","Saatlerce oturarak oyun oynamak","Yemek yerken video izlemek","Gece geç saatte sosyal medyada gezinmek","Teneffüste telefonla oturmak"],"Teknoloji fiziksel aktiviteyi teşvik etmek için kullanılabilir."],
+["Uzun süre ekran başında kalmak boyun ve sırtta ____ bozukluklarına yol açabilir.",["duruş","işitme","tat","koku","ses"],"Doğru oturuş ve hareket molaları önemlidir.","bd"],
+["Derslerin arasında kısa fiziksel etkinlikler yapılmasına hareket ____ denir.",["molası","sınavı","ödevi","yarışması","kuralı"],"Hareket molaları dikkati ve enerjiyi artırır.","bd"]
+];
+
 // MEOBS 1. yarıyıl ortak (GK) dersleri: haftalık spesifikasyonlardan ders nesneleri
 (function(){NEWC.forEach(n=>{const c={id:n.id,kisa:n.kisa,ad:n.ad,renk:n.renk,kod:n.kod,akts:n.akts,sinav:n.sinav||[],konular:[],podcast:[],sc:[],test:[]};
-  n.weeks.forEach((w,wi)=>{c.konular.push({b:w.b,h:w.h,m:w.m});c.podcast.push({t:w.p.t,d:w.p.d,s:w.p.s,k:wi});(w.sc||[]).forEach(q=>c.sc.push([q[0],q[1],wi]));(w.t||[]).forEach(t=>c.test.push(t))});
+  n.weeks.forEach((w,wi)=>{c.konular.push({b:w.b,h:w.h,m:w.m});c.podcast.push({t:w.p.t,d:w.p.d,s:w.p.s,k:wi});(w.sc||[]).forEach(q=>c.sc.push([q[0],q[1],wi]));(w.t||[]).forEach(t=>c.test.push(t))});if(typeof NEWX!=='undefined'&&NEWX[n.id])c.test.push(...NEWX[n.id]);
   COURSES.push(c)})})();
 
 </script>
