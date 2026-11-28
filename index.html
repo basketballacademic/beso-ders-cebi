@@ -72,7 +72,7 @@ details.qa .ans{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;pa
 .player button{min-height:44px;min-width:44px;border-radius:12px;border:0;background:rgba(127,127,127,.25);color:inherit;padding:0 12px;font-weight:600}
 .player .prog{height:5px;background:rgba(127,127,127,.35);border-radius:3px;margin-top:10px}.player .prog i{display:block;height:100%;background:var(--lime);border-radius:3px}
 .line{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:10px;border-radius:12px;cursor:pointer}
-.spon{background:color-mix(in srgb,var(--lime) 35%,transparent);border-radius:8px}.seek{cursor:pointer}.pcur{margin:8px 0 0;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.parts{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:15px}.exam-wk{background:transparent;border:2px dashed var(--line)}.week.now,.ep.now{outline:3px solid var(--track)}.wk{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}.minibar{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:744px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.25)}.minibar[hidden]{display:none}.mtxt{flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;padding:4px 0}.mtxt b,.mtxt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtxt span{font-size:13px;opacity:.75}#mpp{width:48px;height:48px;border-radius:50%;border:0;background:var(--lime);color:#16181b;font-size:18px;flex:none}body.hasmini .app{padding-bottom:160px}.blank{display:inline-block;min-width:6em;border-bottom:3px solid var(--track);margin:0 4px;padding:0 4px;text-align:center}.blank.ok{color:var(--ok);border-color:var(--ok)}.fill{color:var(--ok)}.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.topic{scroll-margin-top:70px}.mini{border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:36px;padding:0 14px;font-weight:600;font-size:14px}
+.spon{background:color-mix(in srgb,var(--lime) 35%,transparent);border-radius:8px}.seek{cursor:pointer}.pcur{margin:8px 0 0;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.parts{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:15px}.exam-wk{background:transparent;border:2px dashed var(--line)}.week.now,.ep.now{outline:3px solid var(--track)}.wk{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}.minibar{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:744px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.25)}.minibar[hidden]{display:none}.mtxt{flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;padding:4px 0}.mtxt b,.mtxt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtxt span{font-size:13px;opacity:.75}#mpp{width:48px;height:48px;border-radius:50%;border:0;background:var(--lime);color:#16181b;font-size:18px;flex:none}body.hasmini .app{padding-bottom:160px}.blank{display:inline-block;min-width:6em;border-bottom:3px solid var(--track);margin:0 4px;padding:0 4px;text-align:center}.blank.ok{color:var(--ok);border-color:var(--ok)}.fill{color:var(--ok)}.offok{border-left:5px solid var(--ok)}.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.topic{scroll-margin-top:70px}.mini{border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:36px;padding:0 14px;font-weight:600;font-size:14px}
 .q{font-size:18px;font-weight:600;margin:10px 0 14px}
 .opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:10px 12px;margin-bottom:8px;min-height:52px}
 .opt .l{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font:700 17px "Barlow Condensed",sans-serif;background:var(--bg);border:1px solid var(--line)}
@@ -2466,7 +2466,7 @@ function header(title,sub,back){return `<header class="top"><div class="row">${b
 
 function render(){
   document.querySelectorAll("nav.bot button").forEach(b=>b.classList.toggle("on",b.dataset.go===view.name||(view.name==="course"&&b.dataset.go==="home")));
-  const f={home,course,quizView,exam,wrong,mine,search}[view.name];app.innerHTML=f();bind();updMini();
+  const f={home,course,quizView,exam,wrong,mine,search}[view.name];app.innerHTML=f();bind();bindDl();updMini();
 }
 
 function home(){
@@ -2476,6 +2476,7 @@ function home(){
   <div class="track" role="list" aria-label="Dersler ve ilerleme">${COURSES.map((c,i)=>{const p=prog(c);return `<button class="lane" role="listitem" data-open="${c.id}"><span class="no">${i+1}</span><span class="run"><span class="nm">${esc(c.ad)}</span><span class="pc">%${p.p}</span><span class="bar"><i style="width:${p.p}%"></i></span><span class="dot" style="left:calc(8px + (100% - 34px) * ${p.p/100})"></span></span></button>`}).join("")}<span class="finish"></span></div>
   <p class="muted">Koşucular her dersin testinde doğru cevapladığın soru oranına göre ilerler. Kulvara dokunarak derse gir.</p>
   <div class="stats"><div class="stat"><b>${done}/${tot}</b><span>çözülen soru</span></div><div class="stat"><b>%${done?Math.round(ok/done*100):0}</b><span>başarı</span></div><div class="stat"><b>${Object.values(S.r).filter(v=>v===0).length}</b><span>tekrar edilecek</span></div></div>
+  <div id="dlst">${dlHTML()}</div>
   <input type="search" id="q" placeholder="Konu, kavram veya soru ara (ör. kaldıraç, Dewey)" aria-label="Ara">
   <div class="sec"><h2>Günün sorusu</h2><button class="card" data-daily="${dq.c.id}:${dq.i}"><span class="chip">${esc(dq.c.kisa)}</span><p class="q" style="margin:10px 0 4px">${esc(dq.t[0])}</p><span class="muted">Cevaplamak için dokun</span></button></div>
   <div class="sec"><h2>Kesintisiz dinle</h2>${sp.key==="hepsi"?playerHTML():""}<p class="muted">Beş dersin tüm haftaları, MÜ ders bilgi paketlerindeki haftalık konulara göre sırayla okunur: her haftada konu anlatımı, podcast ve soru-cevaplar. Toplam yaklaşık ${AUD?Math.round(audSec(COURSES.map(c=>c.id))/360)/10:Math.round(allAudio().lines.reduce((a,l)=>a+l[1].split(" ").length,0)/130/60*10)/10} saat${AUD?"; ekran kapalıyken de çalar":""}.</p><div class="btns"><button class="btn" data-pl="hepsi" data-st="0">▶ Tüm dersleri baştan dinle</button>${dlBtn(COURSES.map(c=>c.id))}${S.pos.hepsi?(()=>{const m=allAudio().marks[S.pos.hepsi];return m?`<button class="btn alt" data-pl="hepsi" data-st="${S.pos.hepsi}">Devam et · ${esc(C(m[0]).kisa)}, Hafta ${C(m[0]).konular[m[1]].h}</button>`:""})():""}</div></div>
@@ -2573,7 +2574,27 @@ $("#mpp").onclick=()=>{if(sp.on)au.pause();else if(curAid&&au.currentSrc)au.play
 $("#mopen").onclick=()=>{if(sp.key==="hepsi"||sp.key==="podhepsi")nav("home");else nav("course",{id:sp.key.split(":")[1],tab:sp.key.startsWith("podall")?"pod":"hafta"})};
 const SESC="ders-cebi-ses-v3";
 async function dlState(ids){try{const c=await caches.open(SESC);let n=0;for(const id of ids)if(await c.match(new URL(AUD[id].f,location.href).href))n++;return n}catch(e){return -1}}
-async function dlAudio(ids,btn){try{const c=await caches.open(SESC);let k=0;for(const id of ids){btn.textContent="İndiriliyor… "+(++k)+"/"+ids.length;const u=new URL(AUD[id].f,location.href).href;if(!(await c.match(u))){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}btn.textContent="✓ Sesler çevrimdışı hazır";btn.disabled=true}catch(e){btn.textContent="İndirilemedi, tekrar dene"}}
+async function dlAudio(ids,btn){try{const c=await caches.open(SESC);let k=0;for(const id of ids){btn.textContent="İndiriliyor… "+(++k)+"/"+ids.length;const u=new URL(AUD[id].f,location.href).href;if(!(await c.match(u))){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}btn.textContent="✓ Sesler çevrimdışı hazır";btn.disabled=true;DL.chk=false;autoDl()}catch(e){btn.textContent="İndirilemedi, tekrar dene"}}
+/* ---- Tüm sesleri arka planda çevrimdışı hazırlama ---- */
+const DL={run:false,done:0,total:0,ok:false,err:false,chk:false};
+const audURL=id=>new URL(AUD[id].f,location.href).href;
+const totMB=()=>AUD?Math.round(Object.values(AUD).reduce((a,x)=>a+x.b,0)/1048576):0;
+function dlHTML(){if(!AUD||!("caches" in window))return"";
+  if(DL.ok)return `<div class="card offok"><b>✓ Çevrimdışı hazır</b><p class="muted" style="margin:4px 0 0">Tüm içerik ve sesler (${totMB()} MB) bu cihazda. İnternet olmadan her özellik çalışır.</p></div>`;
+  const pct=DL.total?Math.round(DL.done/DL.total*100):0;
+  if(DL.run)return `<div class="card"><b>Çevrimdışı kullanım hazırlanıyor… ${DL.done}/${DL.total} ses dosyası</b><div class="pbar"><i style="width:${pct}%"></i></div><p class="muted" style="margin:6px 0 0">Sesler (${totMB()} MB) arka planda indiriliyor; uygulamayı kullanmaya devam edebilirsin. Mobil veri kullanıyorsan Wi-Fi'ye geçmen önerilir.</p><div class="btns" style="margin-bottom:0"><button class="mini" data-dlstop="1">Duraklat</button></div></div>`;
+  if(!DL.chk)return "";
+  return `<div class="card"><b>${DL.err?"İndirme yarıda kaldı":"Sesler henüz çevrimdışı değil"} · ${DL.done}/${DL.total}</b><p class="muted" style="margin:4px 0 0">${DL.err?"İnternet bağlantısı gelince kendiliğinden devam eder.":"Metinler ve testler internetsiz çalışıyor; sesleri internetsiz dinlemek için indir."}</p><div class="btns" style="margin-bottom:0"><button class="btn" data-dlall="1">⬇ Tümünü indir (${totMB()} MB)</button></div></div>`}
+function updDl(){const el=$("#dlst");if(el){el.innerHTML=dlHTML();bindDl()}}
+function bindDl(){app.querySelectorAll("[data-dlstop]").forEach(b=>b.onclick=()=>{DL.stop=true;b.textContent="Duraklatılıyor…"});app.querySelectorAll("[data-dlall]").forEach(b=>b.onclick=()=>autoDl(true))}
+async function autoDl(force){if(!AUD||!("caches" in window)||DL.run)return;
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  try{const c=await caches.open(SESC);const ids=Object.keys(AUD),miss=[];for(const id of ids)if(!(await c.match(audURL(id))))miss.push(id);
+    DL.total=ids.length;DL.done=ids.length-miss.length;DL.chk=true;DL.ok=!miss.length;DL.err=false;
+    if(DL.ok||(!force&&(S.dlPaused||(navigator.connection&&navigator.connection.saveData))||!navigator.onLine)){updDl();return}
+    if(force)S.dlPaused=false;DL.run=true;DL.stop=false;updDl();
+    for(const id of miss){if(DL.stop){S.dlPaused=true;save();break}try{const r=await fetch(audURL(id),{cache:"no-store"});if(!r.ok)throw 0;await c.put(audURL(id),r);DL.done++}catch(e){DL.err=true;break}updDl()}
+    DL.run=false;DL.ok=DL.done===DL.total;updDl()}catch(e){DL.run=false;updDl()}}
 function dlBtn(ids){if(!AUD||!("caches" in window)||!ids.every(id=>AUD[id]))return"";const mb=Math.round(ids.reduce((a,id)=>a+(AUD[id]?AUD[id].b:0),0)/1048576);return `<button class="btn alt" data-dl="${ids.join(",")}">⬇ Sesleri çevrimdışı için indir (${mb} MB)</button>`}
 
 /* ---------- Test motoru ---------- */
@@ -2642,8 +2663,9 @@ function bind(){
 
 function runTimer(){clearInterval(timer);timer=setInterval(()=>{if(!quiz||view.name!=="quizView"){clearInterval(timer);return}const left=quiz.limit-(Date.now()-quiz.start);const el=$("#tm");if(el)el.textContent=fmt(Math.max(0,left));if(left<=0&&quiz.pos<quiz.list.length){finishQuiz();toast("Süre doldu");render()}},500)}
 
-const onl=()=>{$("#off").style.display=navigator.onLine?"none":"block"};window.addEventListener("online",onl);window.addEventListener("offline",onl);onl();
+const onl=()=>{$("#off").style.display=navigator.onLine?"none":"block"};window.addEventListener("online",onl);window.addEventListener("online",()=>{if(DL.err)autoDl()});window.addEventListener("offline",onl);onl();
 render();
+setTimeout(()=>autoDl(),1500);
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
