@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BESYO YES · Canlı Fotosel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0A0F1E;color:#EEF2FF;font:16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+.logo{display:flex;align-items:center;gap:10px}.logo b{font:800 26px "Barlow Condensed",sans-serif;letter-spacing:1px}.logo b span{color:#C6F432}
+h1{font-size:30px;margin:22px 0 6px}p{color:#AEB8D6;margin:0 0 12px}
+.big{display:block;width:100%;margin:18px 0;padding:16px;border-radius:14px;border:0;background:#C6F432;color:#0A0F1E;font:800 19px Barlow,sans-serif;cursor:pointer}
+.card{background:#141C33;border:1px solid #33427A;border-radius:16px;padding:14px 16px;margin-top:12px}
+ol{margin:6px 0 0 18px;padding:0;color:#C9D1EA;font-size:15px}li{margin:4px 0}
+.err{background:#3A1A22;border:1px solid #D92D4B;border-radius:12px;padding:10px 12px;margin-top:10px;display:none}
+.h div{display:flex;justify-content:space-between;padding:7px 2px;border-top:1px solid #1C2644;font-size:15px}.h b{font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:#8D98BC}button.clr{background:none;border:1px solid #33427A;color:#8D98BC;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+</style></head><body><main>
+<div class="logo"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#C6F432"/><ellipse cx="18" cy="18" rx="12" ry="8" fill="none" stroke="#0A0F1E" stroke-width="3"/><circle cx="25" cy="13" r="3" fill="#FF6B35"/></svg><b>BESY<span>O</span> YES</b></div>
+<a id="back" href="../index.html" style="display:none;margin-top:14px;color:#C6F432;font-weight:700;text-decoration:none">← BESYO YES'e dön</a>
+<h1>📸 Canlı Fotosel</h1>
+<p>Telefonun kamerasıyla parkur süresini canlı ölç: sporcu kapıdan geçince süre başlar, parkuru bitirip kapıdan tersten geri geçince durur.</p>
+<button class="big" id="open">📷 Kamerayı aç</button>
+<div class="err" id="err"></div>
+<div class="card"><b>Nasıl kullanılır?</b><ol>
+<li>Telefonu tripoda ya da sabit bir yere koy; kamera kapıyı yandan görsün.</li>
+<li>"Kamerayı aç"a bas ve kamera iznini ver.</li>
+<li>Görüntüde kapının olduğu yere dokunarak kapı çizgisini yerleştir.</li>
+<li>"Hazır"a bas. Uygulama arka planı birkaç karede öğrenir, sonra sporcuyu bekler.</li>
+<li>Sporcu kapıdan geçince sesli uyarıyla süre başlar; parkuru bitirip kapıdan tersten geri geçince durur.</li>
+</ol></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Kayıtlı denemeler</b><button class="clr" id="clr">Temizle</button></div><div class="h" id="hist"></div></div>
+<p class="small" style="margin-top:14px">Hassasiyet kameranın kare hızına bağlıdır (30 fps'de yaklaşık ±0,03 s, 60 fps'de ±0,02 s). Kapının önünden sporcu dışında kimse geçmemeli; geri geçiş en erken 1 saniye sonra sayılır. Antrenman içindir; resmî elektronik fotoselin yerini tutmaz. Görüntü ve kayıtlar yalnızca bu telefonda kalır.</p>
+</main>
+<script>
+{
+
+// ===== Canlı kamera fotoseli (çekirdek; uygulamada ve ayrı sayfada ortak) =====
+function fsCamCss(){
+  if (document.getElementById("fscam-css")) return;
+  const st = document.createElement("style"); st.id = "fscam-css";
+  st.textContent = `.fscam{position:fixed;inset:0;z-index:200;background:#0A0F1E;color:#EEF2FF;display:flex;flex-direction:column;font-family:Barlow,system-ui,sans-serif;overflow:auto;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.fscam .fctop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;padding:0;background:none}
+.fscam .ttl{font-weight:800;font-size:17px}.fscam .ttl i{font-style:normal;color:#FF2D55}
+.fscam .clk{font-family:"Barlow Condensed",ui-monospace,monospace;font-weight:800;font-variant-numeric:tabular-nums;font-size:clamp(54px,18vw,110px);line-height:1;color:#C6F432;text-align:center;letter-spacing:1px}
+.fscam .clk small{font-size:.55em;color:#9BC32A}.fscam .clk.idle small{color:#55617f}.fscam .clk.fin{color:#fff;text-shadow:0 0 24px rgba(198,244,50,.6)}.fscam .clk.idle{color:#55617f}
+.fscam .msg{text-align:center;color:#AEB8D6;font-size:14px;min-height:20px;margin:4px 0 8px}
+.fscam .msg.hot{color:#C6F432;font-weight:700}.fscam .msg.warn{color:#FFB020}
+.fscam .stage{position:relative;width:100%;max-width:760px;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;touch-action:manipulation}
+.fscam video{display:block;width:100%;height:auto}
+.fscam canvas.ov{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.fscam .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.fscam button{font:inherit;font-weight:700;border-radius:12px;padding:12px 16px;border:1px solid #33427A;background:#1C2644;color:#EEF2FF;cursor:pointer;min-height:44px}
+.fscam button.go{background:#C6F432;color:#0A0F1E;border-color:#C6F432}.fscam button.st{background:#D92D4B;border-color:#D92D4B;color:#fff}
+.fscam button.on{border-color:#C6F432;color:#C6F432}.fscam button:disabled{opacity:.4}
+.fscam .chip{padding:8px 12px;border-radius:99px;font-size:14px;min-height:38px}
+.fscam .hint{color:#8D98BC;font-size:13px;text-align:center;max-width:620px;margin:8px auto 0;line-height:1.45}
+.fscam input{font:inherit;padding:11px 12px;border-radius:12px;background:#141C33;border:1.5px solid #33427A;color:#EEF2FF;min-width:0;flex:1;max-width:320px}
+.fscam .laps{max-width:620px;margin:10px auto 0;width:100%;font-size:14px}.fscam .laps div{display:flex;justify-content:space-between;padding:6px 4px;border-top:1px solid #1C2644}`;
+  document.head.appendChild(st);
+}
+function fsCamOpen(stream, o = {}){
+  fsCamCss();
+  const fmt = (ms, big) => { ms = Math.max(0, Math.floor(ms)); const m = Math.floor(ms/60000), s = Math.floor(ms/1000)%60, cs = Math.floor(ms/10)%100; const a = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0"); return big ? `${a}<small>,${String(cs).padStart(2,"0")}</small>` : `${a},${String(cs).padStart(2,"0")}`; };
+  const PIX = 25, FRAC = 0.08, AW = 240;
+  const root = document.createElement("div"); root.className = "fscam";
+  root.innerHTML = `<div class="fctop"><div class="ttl"><i>●</i> Canlı fotosel</div><div style="display:flex;gap:6px">${o.flip ? `<button class="chip" data-a="flip">🔄 Kamera</button>` : ""}${o.onHome ? `<button class="chip" data-a="home">🏠 Ana sayfa</button>` : ""}<button class="chip" data-a="close">✕ Kapat</button></div></div>
+   <div class="clk idle" id="fcClk">00:00<small>,00</small></div><div class="msg" id="fcMsg"></div>
+   <div class="stage" id="fcStage"><video playsinline muted autoplay></video><canvas class="ov"></canvas></div>
+   <div class="row" id="fcMode"></div><div class="row" id="fcBtns"></div><div class="row" id="fcSave"></div>
+   <div class="hint" id="fcHint"></div><div class="laps" id="fcLaps"></div>`;
+  document.body.appendChild(root);
+  const $q = s => root.querySelector(s), video = $q("video"), ov = $q("canvas.ov");
+  const an = document.createElement("canvas"), g = an.getContext("2d", {willReadFrequently:true});
+  const S = {mode: "ayni", xs: [0.5, 0.7], sel: 0, phase: "kur", t1: null, t2: null, L: null, warn: "", stream, closed: false, vfc: 0, raf: 0, ac: null, refN: 0};
+  video.srcObject = stream; video.play().catch(() => {});
+  const beep = (f, d) => { try { if (!S.ac) return; const os = S.ac.createOscillator(), gn = S.ac.createGain(); os.frequency.value = f; gn.gain.setValueAtTime(0.25, S.ac.currentTime); gn.gain.exponentialRampToValueAtTime(0.001, S.ac.currentTime + d); os.connect(gn).connect(S.ac.destination); os.start(); os.stop(S.ac.currentTime + d); } catch(e){} };
+  const lineIdx = () => S.mode === "iki" ? [0, 1] : [0];
+  function msg(t, cls){ const m = $q("#fcMsg"); m.textContent = t; m.className = "msg" + (cls ? " " + cls : ""); }
+  function ui(){
+    const P = S.phase;
+    $q("#fcMode").innerHTML = "";
+    $q("#fcBtns").innerHTML = P === "kur" ? `<button class="go" data-a="arm">▶ Hazır · geçişi bekle</button>`
+      : P === "hazir" ? `<button data-a="reset">✕ Vazgeç</button>`
+      : P === "kosu" ? `<button class="st" data-a="stopnow">■ Elle durdur</button><button data-a="reset">✕ İptal</button>`
+      : `<button class="go" data-a="arm">↻ Yeni deneme</button><button data-a="reset">Çizgileri düzenle</button>`;
+    $q("#fcSave").innerHTML = P === "bitti" && o.onSave ? `<input id="fcAd" placeholder="Ad Soyad" maxlength="60" value="${(o.name || "").replace(/"/g, "&quot;")}"><button data-a="save">💾 Kaydet</button>` : "";
+    $q("#fcHint").textContent = P === "kur" ? "Telefonu kapıyı yandan görecek şekilde sabitle ve görüntüde kapının olduğu yere dokun. Sporcu kapıdan geçince süre başlar; parkuru tamamlayıp kapıdan tersten geri geçince durur."
+      : P === "hazir" ? "Çizgilerin önünden kimse geçmesin; sporcu geçince süre otomatik başlar." : P === "kosu" ? "Süre işliyor; sporcunun kapıdan geri geçmesi bekleniyor." : "";
+    if (P === "kur") msg(S.warn || "Kapı çizgisini yerleştir ve Hazır'a bas", S.warn ? "warn" : "");
+  }
+  function drawOv(hot){
+    const r = ov.getBoundingClientRect(), W = Math.round(r.width * 2), H = Math.round(r.height * 2); if (!W || !H) return;
+    if (ov.width !== W || ov.height !== H) { ov.width = W; ov.height = H; }
+    const c = ov.getContext("2d"); c.clearRect(0, 0, W, H);
+    lineIdx().forEach((i) => { const x = S.xs[i] * W, h = hot && hot[i]; c.fillStyle = h ? "rgba(255,45,85,.4)" : "rgba(0,0,0,.28)"; c.fillRect(x - (h ? 16 : 8), 0, h ? 32 : 16, H); c.fillStyle = h ? "#FF2D55" : i ? "#FF6B35" : "#C6F432"; c.fillRect(x - 2, 0, 4, H);
+      c.font = "800 24px system-ui"; c.fillText("KAPI", Math.min(W - 110, x + 8), 30); });
+  }
+  function initLines(){
+    const vw = video.videoWidth, vh = video.videoHeight; if (!vw) return false;
+    const H = Math.max(2, Math.round(AW * vh / vw)); an.width = AW; an.height = H;
+    const half = Math.max(2, Math.round(AW * 0.015));
+    S.L = S.xs.map(x => { const cx = Math.round(x * AW), x0 = Math.max(0, cx - half), x1 = Math.min(AW, cx + half); return {x0, w: x1 - x0, ref: null, n: 0, prev: 0, pt: 0, f: 0}; });
+    S.refN = 0; return true;
+  }
+  const luma = (d, i) => (d[i] * 299 + d[i+1] * 587 + d[i+2] * 114) / 1000;
+  function frame(t){
+    if (S.closed) return;
+    const hot = [false, false];
+    if ((S.phase === "hazir" || S.phase === "kosu") && S.L) {
+      g.drawImage(video, 0, 0, an.width, an.height);
+      const H = an.height, want = S.phase === "hazir" ? 0 : (S.mode === "iki" ? 1 : 0);
+      lineIdx().forEach(i => {
+        const l = S.L[i], d = g.getImageData(l.x0, 0, l.w, H).data, np = l.w * H;
+        if (l.n < 8) { if (!l.ref) l.ref = new Float32Array(np); for (let p = 0; p < np; p++) l.ref[p] += luma(d, p * 4) / 8; l.n++; l.pt = t; return; }
+        let ch = 0; for (let p = 0; p < np; p++) { const y = luma(d, p * 4), df = Math.abs(y - l.ref[p]); if (df > PIX) ch++; else l.ref[p] = l.ref[p] * 0.98 + y * 0.02; }
+        const f = ch / np; hot[i] = f > FRAC; l.f = f;
+        if (i === want) {
+          const ready = S.phase === "hazir" || (S.mode === "ayni" ? (l.cleared && t - S.t1 > 1000) : t - S.t1 > 300);
+          if (S.phase === "kosu" && S.mode === "ayni" && !l.cleared && f < FRAC / 2 && t - S.t1 > 500) l.cleared = true;
+          if (ready && f > FRAC) {
+            const tc = l.prev < FRAC && t > l.pt ? l.pt + (FRAC - l.prev) / Math.max(1e-6, f - l.prev) * (t - l.pt) : t;
+            if (S.phase === "hazir") { S.t1 = tc; S.phase = "kosu"; l.cleared = false; beep(1200, 0.18); if (navigator.vibrate) navigator.vibrate(40); ui(); msg("Başladı! Kapıdan geri geçince duracak", "hot"); }
+            else { S.t2 = tc; S.phase = "bitti"; beep(880, 0.35); if (navigator.vibrate) navigator.vibrate([30, 40, 30]); finish(); }
+          }
+        }
+        l.prev = f; l.pt = t;
+      });
+      if (S.phase === "hazir") { const n = Math.min(...lineIdx().map(i => S.L[i].n)); msg(n < 8 ? "Arka plan öğreniliyor…" : "Hazır · sporcu bekleniyor", n < 8 ? "" : "hot"); }
+    }
+    drawOv(hot);
+  }
+  function finish(){
+    const ms = S.t2 - S.t1; const c = $q("#fcClk"); c.innerHTML = fmt(ms, true); c.className = "clk fin";
+    msg("Bitiş! Parkur süresi " + fmt(ms), "hot"); S.last = ms;
+    const l = $q("#fcLaps"); l.insertAdjacentHTML("afterbegin", `<div><span>Deneme · ${new Date().toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit", second:"2-digit"})}</span><b>${fmt(ms)}</b></div>`);
+    ui();
+  }
+  function tickClock(){
+    if (S.closed) return;
+    const c = $q("#fcClk");
+    if (S.phase === "kosu") { c.innerHTML = fmt(performance.now() - S.t1, true); c.className = "clk"; }
+    else if (S.phase !== "bitti") { c.innerHTML = fmt(0, true); c.className = "clk idle"; }
+    S.raf = requestAnimationFrame(tickClock);
+  }
+  function loop(){
+    if (S.closed) return;
+    if ("requestVideoFrameCallback" in video) { const cb = (now, md) => { frame(md && md.captureTime ? md.captureTime : now); if (!S.closed) S.vfc = video.requestVideoFrameCallback(cb); }; S.vfc = video.requestVideoFrameCallback(cb); }
+    else { const f = () => { if (S.closed) return; frame(performance.now()); setTimeout(f, 1000 / 60); }; f(); }
+  }
+  function arm(){
+    if (!S.ac) { try { const AC = window.AudioContext || window.webkitAudioContext; S.ac = new AC(); S.ac.resume(); } catch(e){} }
+    if (!initLines()) { msg("Kamera görüntüsü henüz gelmedi", "warn"); return; }
+    S.t1 = S.t2 = null; S.phase = "hazir"; ui();
+  }
+  function close(){ S.closed = true; try { video.cancelVideoFrameCallback && video.cancelVideoFrameCallback(S.vfc); } catch(e){} cancelAnimationFrame(S.raf); try { S.stream.getTracks().forEach(t => t.stop()); } catch(e){} try { S.ac && S.ac.close(); } catch(e){} root.remove(); o.onClose && o.onClose(); }
+  root.addEventListener("click", async e => {
+    const b = e.target.closest("button[data-a]"); if (!b) return; const a = b.dataset.a;
+    if (a === "close") return close();
+    if (a === "home") { close(); if (o.onHome) o.onHome(); return; }
+    if (a === "m-ayni" || a === "m-iki") { S.mode = a.slice(2); S.sel = 0; ui(); }
+    else if (a === "s0" || a === "s1") { S.sel = +a.slice(1); ui(); }
+    else if (a === "arm") arm();
+    else if (a === "reset") { S.phase = "kur"; S.t1 = S.t2 = null; ui(); }
+    else if (a === "stopnow" && S.phase === "kosu") { S.t2 = performance.now(); S.phase = "bitti"; finish(); msg("Elle durduruldu · " + fmt(S.t2 - S.t1), ""); }
+    else if (a === "save" && S.last) { const ad = ($q("#fcAd").value || "").trim().replace(/\s+/g, " "); o.onSave(S.last, ad); b.textContent = "✓ Kaydedildi"; b.disabled = true; }
+    else if (a === "flip" && o.flip) { try { const ns = await o.flip(); S.stream.getTracks().forEach(t => t.stop()); S.stream = ns; video.srcObject = ns; video.play().catch(() => {}); S.phase = "kur"; ui(); } catch(err) { msg("Kamera değiştirilemedi", "warn"); } }
+  });
+  ov.addEventListener("pointerdown", e => {
+    if (S.phase === "kosu" || S.phase === "hazir") return;
+    const r = ov.getBoundingClientRect(), x = Math.min(0.98, Math.max(0.02, (e.clientX - r.left) / r.width));
+    S.xs[0] = x; drawOv();
+  });
+  video.addEventListener("loadedmetadata", () => drawOv());
+  window.addEventListener("resize", () => drawOv());
+  ui(); loop(); tickClock();
+  return {close};
+}
+async function fsCamStream(facing = "environment"){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error("yok"), {name: "NotSupportedError"});
+  const p = navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: {ideal: facing}, frameRate: {ideal: 60}, width: {ideal: 1280}}});
+  return Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error("zaman aşımı"), {name: "NotAllowedError"})), 8000))]);
+}
+
+const KEY = "besyoyes_fotosel";
+const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e) { return []; } };
+const put = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e) {} };
+const fmt = ms => { ms = Math.max(0, Math.floor(ms)); return String(Math.floor(ms/60000)).padStart(2,"0") + ":" + String(Math.floor(ms/1000)%60).padStart(2,"0") + "," + String(Math.floor(ms/10)%100).padStart(2,"0"); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hist(){ const h = get(); document.getElementById("hist").innerHTML = h.length ? h.map(x => `<div><span>${x.ad ? esc(x.ad) : "Adsız"} <span class="small">· ${new Date(x.at).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span></span><b>${fmt(x.t)}</b></div>`).join("") : `<p class="small" style="margin:8px 0 0">Henüz kayıt yok.</p>`; }
+document.getElementById("clr").onclick = () => { put([]); hist(); };
+document.getElementById("open").onclick = async () => {
+  const er = document.getElementById("err"); er.style.display = "none";
+  try {
+    let facing = "environment"; const st = await fsCamStream(facing);
+    fsCamOpen(st, { name: localStorage.getItem(KEY + "_ad") || "",
+      flip: async () => { facing = facing === "environment" ? "user" : "environment"; return fsCamStream(facing); },
+      onSave: (ms, ad) => { const h = get(); h.unshift({t: Math.round(ms), at: Date.now(), ad}); put(h.slice(0, 200)); try { localStorage.setItem(KEY + "_ad", ad); } catch(e) {} hist(); },
+      onClose: hist});
+  } catch(e) {
+    const n = e && e.name;
+    er.innerHTML = n === "NotAllowedError" ? "Kamera izni verilmedi. Tarayıcının adres çubuğundaki izin simgesinden kameraya izin verip tekrar dene."
+      : n === "NotFoundError" ? "Bu cihazda kamera bulunamadı." : !window.isSecureContext ? "Kamera yalnızca güvenli (https) bir adreste açılabilir. Bu sayfayı https ile yayımlanan bir adresten aç."
+      : "Kamera açılamadı (" + esc(n || e) + ").";
+    er.style.display = "block";
+  }
+};
+hist();
+const bk = document.getElementById("back");
+if (/github\.io$/.test(location.hostname)) { bk.href = "https://claude.ai/artifact/Py33efb7VwEpSmwY2H3S1W"; bk.textContent = "← BESYO YES"; bk.style.display = "inline-block"; }
+else if (location.protocol !== "file:") { bk.style.display = "inline-block"; bk.onclick = e => { if (history.length > 1) { e.preventDefault(); history.back(); } }; }
+}
+</script></body></html>
