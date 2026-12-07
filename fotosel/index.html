@@ -27,11 +27,86 @@ ol{margin:6px 0 0 18px;padding:0;color:#C9D1EA;font-size:15px}li{margin:4px 0}
 <li>"Hazır"a bas. Uygulama arka planı birkaç karede öğrenir, sonra sporcuyu bekler.</li>
 <li>Sporcu kapıdan geçince sesli uyarıyla süre başlar; parkuru bitirip kapıdan tersten geri geçince durur.</li>
 </ol></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Kayıtlı denemeler</b><button class="clr" id="clr">Temizle</button></div><div class="h" id="hist"></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Kayıtlı denemeler</b><span style="display:flex;gap:6px"><button class="clr" id="pdf">📄 PDF al</button><button class="clr" id="clr">Temizle</button></span></div><div class="h" id="hist"></div></div>
 <p class="small" style="margin-top:14px">Hassasiyet kameranın kare hızına bağlıdır (30 fps'de yaklaşık ±0,03 s, 60 fps'de ±0,02 s). Kapının önünden sporcu dışında kimse geçmemeli; geri geçiş en erken 1 saniye sonra sayılır. Antrenman içindir; resmî elektronik fotoselin yerini tutmaz. Görüntü ve kayıtlar yalnızca bu telefonda kalır.</p>
 </main>
 <script>
 {
+
+
+// ===== Süre sonuçlarını PDF olarak verme (kronometre ve fotosel ortak) =====
+function sPdfFmt(ms){ ms = Math.max(0, Math.floor(ms)); return String(Math.floor(ms/60000)).padStart(2,"0") + ":" + String(Math.floor(ms/1000)%60).padStart(2,"0") + "," + String(Math.floor(ms/10)%100).padStart(2,"0"); }
+function sPdfPages(o){
+  // o: {title, sub, rows:[{ad, at, t, src, laps}]}
+  const W = 1240, H = 1754, M = 80, pages = []; let c, g, y;
+  const FONT = "Arial, Helvetica, sans-serif";
+  const newPage = () => { c = document.createElement("canvas"); c.width = W; c.height = H; g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.fillStyle = "#0A0F1E"; g.fillRect(0, 0, W, 120);
+    g.font = "800 46px 'Barlow Condensed', " + FONT; g.fillStyle = "#fff"; g.fillText("BESY", M, 78); let x = M + g.measureText("BESY").width;
+    g.fillStyle = "#C6F432"; g.fillText("O", x, 78); x += g.measureText("O").width; g.fillStyle = "#fff"; g.fillText(" YES", x, 78);
+    g.font = "600 26px " + FONT; g.fillStyle = "#C9D3E6"; g.textAlign = "right"; g.fillText(o.title, W - M, 76); g.textAlign = "left";
+    g.font = "20px " + FONT; g.fillStyle = "#8A94A8"; g.fillText(`Sayfa ${pages.length + 1}`, M, H - 50);
+    g.textAlign = "right"; g.fillText("Antrenman amaçlı ölçümdür; resmî elektronik ölçümün yerini tutmaz.", W - M, H - 50); g.textAlign = "left";
+    pages.push(c); y = 175; };
+  const need = h => { if (y + h > H - 100) newPage(); };
+  const clip = (t, w) => { t = String(t || ""); if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + "…").width > w) t = t.slice(0, -1); return t + "…"; };
+  newPage();
+  g.fillStyle = "#0A0F1E"; g.font = "800 44px " + FONT; g.fillText(o.title, M, y); y += 44;
+  g.font = "22px " + FONT; g.fillStyle = "#5B6478"; g.fillText(o.sub, M, y); y += 50;
+  const rows = o.rows;
+  if (!rows.length) { g.font = "26px " + FONT; g.fillStyle = "#333"; g.fillText("Kayıtlı deneme yok.", M, y); return pages; }
+  // Sporcu özeti
+  const by = {}; rows.forEach(r => { const k = r.ad || "Adsız"; (by[k] = by[k] || []).push(r.t); });
+  const ozet = Object.entries(by).map(([ad, ts]) => ({ad, best: Math.min(...ts), avg: ts.reduce((a, b) => a + b, 0) / ts.length, n: ts.length})).sort((a, b) => a.best - b.best);
+  g.font = "700 28px " + FONT; g.fillStyle = "#0A0F1E"; g.fillText("Sporcu özeti", M, y); y += 18;
+  const cols1 = [M, M + 70, W - M - 470, W - M - 260, W - M];
+  const head = (labels, cols, right) => { need(60); y += 34; g.fillStyle = "#EEF1F7"; g.fillRect(M - 10, y - 30, W - 2*M + 20, 44); g.font = "700 20px " + FONT; g.fillStyle = "#5B6478";
+    labels.forEach((l, i) => { if (right.includes(i)) { g.textAlign = "right"; g.fillText(l, cols[i + 1] - 10, y); g.textAlign = "left"; } else g.fillText(l, cols[i] + (i ? 0 : 6), y); }); y += 20; };
+  head(["Sıra", "Sporcu", "En iyi", "Ortalama · deneme"], cols1, [2, 3]);
+  ozet.forEach((s, i) => { need(52); y += 36; g.font = "700 24px " + FONT; g.fillStyle = i === 0 ? "#0E9F6E" : "#0A0F1E"; g.fillText(String(i + 1), cols1[0] + 6, y);
+    g.fillStyle = "#0A0F1E"; g.fillText(clip(s.ad, cols1[2] - cols1[1] - 20), cols1[1], y);
+    g.textAlign = "right"; g.fillStyle = "#0E9F6E"; g.fillText(sPdfFmt(s.best), cols1[3] - 10, y); g.fillStyle = "#333"; g.font = "22px " + FONT; g.fillText(`${sPdfFmt(s.avg)} · ${s.n}`, cols1[4] - 10, y); g.textAlign = "left";
+    y += 14; g.strokeStyle = "#E3E7EF"; g.beginPath(); g.moveTo(M - 10, y); g.lineTo(W - M + 10, y); g.stroke(); });
+  y += 40;
+  // Tüm denemeler
+  need(120); g.font = "700 28px " + FONT; g.fillStyle = "#0A0F1E"; g.fillText("Tüm denemeler", M, y); y += 18;
+  const cols2 = [M, M + 70, M + 520, M + 800, W - M - 200, W - M];
+  head(["#", "Sporcu", "Tarih · saat", "Ölçüm", "Süre"], cols2, [4]);
+  rows.forEach((r, i) => {
+    const lapTxt = r.laps && r.laps.length ? "Aralar: " + r.laps.map((v, j) => sPdfFmt(v - (j ? r.laps[j - 1] : 0))).join("  ·  ") : "";
+    need(lapTxt ? 82 : 52); y += 36; g.font = "22px " + FONT; g.fillStyle = "#8A94A8"; g.fillText(String(i + 1), cols2[0] + 6, y);
+    g.font = "700 23px " + FONT; g.fillStyle = "#0A0F1E"; g.fillText(clip(r.ad || "Adsız", cols2[2] - cols2[1] - 20), cols2[1], y);
+    g.font = "22px " + FONT; g.fillStyle = "#333"; g.fillText(new Date(r.at).toLocaleString("tr-TR", {timeZone: "Europe/Istanbul", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"}), cols2[2], y);
+    g.fillText(r.src === "fotosel" ? "Fotosel" : "Kronometre", cols2[3], y);
+    g.textAlign = "right"; g.font = "800 26px " + FONT; g.fillStyle = "#0A0F1E"; g.fillText(sPdfFmt(r.t), cols2[5] - 10, y); g.textAlign = "left";
+    if (lapTxt) { y += 28; g.font = "19px " + FONT; g.fillStyle = "#5B6478"; g.fillText(clip(lapTxt, W - 2*M - 80), cols2[1], y); }
+    y += 14; g.strokeStyle = "#E3E7EF"; g.beginPath(); g.moveTo(M - 10, y); g.lineTo(W - M + 10, y); g.stroke();
+  });
+  return pages;
+}
+function sPdfBlob(pages){
+  const enc = new TextEncoder(), parts = []; let len = 0; const offs = [];
+  const push = d => { const b = typeof d === "string" ? enc.encode(d) : d; parts.push(b); len += b.length; };
+  const jpg = pages.map(c => { const s = atob(c.toDataURL("image/jpeg", 0.88).split(",")[1]); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; });
+  const n = pages.length, PW = 595.28, PH = 841.89;
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  const obj = (id, body, stream) => { offs[id] = len; push(`${id} 0 obj\n${body}\n`); if (stream) { push("stream\n"); push(stream); push("\nendstream\n"); } push("endobj\n"); };
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, `<< /Type /Pages /Count ${n} /Kids [${pages.map((_, i) => `${3 + i*3} 0 R`).join(" ")}] >>`);
+  pages.forEach((c, i) => { const p = 3 + i*3, im = p + 1, ct = p + 2, cs = enc.encode(`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`);
+    obj(p, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
+    obj(im, `<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg[i].length} >>`, jpg[i]);
+    obj(ct, `<< /Length ${cs.length} >>`, cs); });
+  const xref = len, tot = 3 + n*3;
+  push(`xref\n0 ${tot}\n0000000000 65535 f \n` + Array.from({length: tot - 1}, (_, i) => String(offs[i + 1]).padStart(10, "0") + " 00000 n \n").join(""));
+  push(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, {type: "application/pdf"});
+}
+async function sPdfSave(o, filename, saver){
+  const blob = sPdfBlob(sPdfPages(o));
+  if (saver) return saver(blob, filename);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
 
 // ===== Canlı kamera fotoseli (çekirdek; uygulamada ve ayrı sayfada ortak) =====
 function fsCamCss(){
@@ -192,6 +267,9 @@ const fmt = ms => { ms = Math.max(0, Math.floor(ms)); return String(Math.floor(m
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function hist(){ const h = get(); document.getElementById("hist").innerHTML = h.length ? h.map(x => `<div><span>${x.ad ? esc(x.ad) : "Adsız"} <span class="small">· ${new Date(x.at).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span></span><b>${fmt(x.t)}</b></div>`).join("") : `<p class="small" style="margin:8px 0 0">Henüz kayıt yok.</p>`; }
 document.getElementById("clr").onclick = () => { put([]); hist(); };
+document.getElementById("pdf").onclick = () => { const h = get(); if (!h.length) return;
+  const d = new Date().toLocaleDateString("tr-TR", {day:"2-digit", month:"2-digit", year:"numeric"});
+  try { sPdfSave({title: "ÖZYES Fotosel · Sonuçlar", sub: `${h.length} deneme · ${d}`, rows: h.map(x => ({...x, src: "fotosel"}))}, "BESYO YES - Fotosel Sonuclari.pdf"); } catch(e) {} };
 document.getElementById("open").onclick = async () => {
   const er = document.getElementById("err"); er.style.display = "none";
   try {
