@@ -11,7 +11,7 @@ h1{font-size:30px;margin:22px 0 6px}p{color:#AEB8D6;margin:0 0 12px}
 .card{background:#141C33;border:1px solid #33427A;border-radius:16px;padding:14px 16px;margin-top:12px}
 ol{margin:6px 0 0 18px;padding:0;color:#C9D1EA;font-size:15px}li{margin:4px 0}
 .err{background:#3A1A22;border:1px solid #D92D4B;border-radius:12px;padding:10px 12px;margin-top:10px;display:none}
-.h div{display:flex;justify-content:space-between;padding:7px 2px;border-top:1px solid #1C2644;font-size:15px}.h b{font-variant-numeric:tabular-nums}
+.h div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 2px;border-top:1px solid #1C2644;font-size:15px}.h div>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.h b{flex:none;font-variant-numeric:tabular-nums;color:#C6F432}
 .small{font-size:13px;color:#8D98BC}button.clr{background:none;border:1px solid #33427A;color:#8D98BC;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
 </style></head><body><main>
 <div class="logo"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#C6F432"/><ellipse cx="18" cy="18" rx="12" ry="8" fill="none" stroke="#0A0F1E" stroke-width="3"/><circle cx="25" cy="13" r="3" fill="#FF6B35"/></svg><b>BESY<span>O</span> YES</b></div>
@@ -54,7 +54,7 @@ function fsCamCss(){
 .fscam .chip{padding:8px 12px;border-radius:99px;font-size:14px;min-height:38px}
 .fscam .hint{color:#8D98BC;font-size:13px;text-align:center;max-width:620px;margin:8px auto 0;line-height:1.45}
 .fscam input{font:inherit;padding:11px 12px;border-radius:12px;background:#141C33;border:1.5px solid #33427A;color:#EEF2FF;min-width:0;flex:1;max-width:320px}
-.fscam .laps{max-width:620px;margin:10px auto 0;width:100%;font-size:14px}.fscam .laps div{display:flex;justify-content:space-between;padding:6px 4px;border-top:1px solid #1C2644}`;
+.fscam .laps{max-width:620px;margin:10px auto 0;width:100%;font-size:14px}.fscam .laps div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 4px;border-top:1px solid #1C2644}.fscam .laps span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fscam .laps span small{color:#8D98BC;font-size:12px}.fscam .laps b{flex:none;font-variant-numeric:tabular-nums;color:#C6F432}.fscam .laps .ttl{color:#8D98BC;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-top:0}`;
   document.head.appendChild(st);
 }
 function fsCamOpen(stream, o = {}){
@@ -131,8 +131,13 @@ function fsCamOpen(stream, o = {}){
   function finish(){
     const ms = S.t2 - S.t1; const c = $q("#fcClk"); c.innerHTML = fmt(ms, true); c.className = "clk fin";
     msg("Bitiş! Parkur süresi " + fmt(ms), "hot"); S.last = ms;
-    const l = $q("#fcLaps"); l.insertAdjacentHTML("afterbegin", `<div><span>Deneme · ${new Date().toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit", second:"2-digit"})}</span><b>${fmt(ms)}</b></div>`);
+    S.cur = {ms, at: Date.now(), ad: ""}; S.list = S.list || []; S.list.unshift(S.cur); laps();
     ui();
+  }
+  function laps(){
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const L = S.list || [];
+    $q("#fcLaps").innerHTML = L.length ? `<div class="ttl"><span>Bu oturumdaki denemeler</span><span>Süre</span></div>` + L.map(x => `<div><span><b style="color:#EEF2FF">${x.ad ? esc(x.ad) : "Adsız"}</b> <small>· ${new Date(x.at).toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit", second:"2-digit"})}</small></span><b>${fmt(x.ms)}</b></div>`).join("") : "";
   }
   function tickClock(){
     if (S.closed) return;
@@ -161,7 +166,7 @@ function fsCamOpen(stream, o = {}){
     else if (a === "arm") arm();
     else if (a === "reset") { S.phase = "kur"; S.t1 = S.t2 = null; ui(); }
     else if (a === "stopnow" && S.phase === "kosu") { S.t2 = performance.now(); S.phase = "bitti"; finish(); msg("Elle durduruldu · " + fmt(S.t2 - S.t1), ""); }
-    else if (a === "save" && S.last) { const ad = ($q("#fcAd").value || "").trim().replace(/\s+/g, " "); o.onSave(S.last, ad); b.textContent = "✓ Kaydedildi"; b.disabled = true; }
+    else if (a === "save" && S.last) { const ad = ($q("#fcAd").value || "").trim().replace(/\s+/g, " "); o.onSave(S.last, ad); if (S.cur) S.cur.ad = ad; o.name = ad; laps(); b.textContent = "✓ Kaydedildi"; b.disabled = true; }
     else if (a === "flip" && o.flip) { try { const ns = await o.flip(); S.stream.getTracks().forEach(t => t.stop()); S.stream = ns; video.srcObject = ns; video.play().catch(() => {}); S.phase = "kur"; ui(); } catch(err) { msg("Kamera değiştirilemedi", "warn"); } }
   });
   ov.addEventListener("pointerdown", e => {
